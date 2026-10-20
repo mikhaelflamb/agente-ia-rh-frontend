@@ -1,0 +1,73 @@
+/* Tokens de design extraídos do protótipo do Claude Design */
+:root {
+  /* Cores */
+  --color-red: #c4151f;
+  --color-wine: #6e150e;
+  --color-ink: #2b2321;
+  --color-ink-strong: #1b1514;
+  --color-muted: #6e6461;
+  --color-paper: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-line: #e7dedc;
+  --color-line-strong: #d9cfcc;
+  --color-pink: #f3d9d7;
+  --color-amber: #9a6412;
+
+  /* Fonte */
+  --font-family: "Montserrat", system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Tamanhos */
+  --text-display: 64px;
+  --text-h2: 52px;
+  --text-h3: 22px;
+  --text-lead: 21px;
+  --text-body: 16px;
+  --text-small: 13px;
+  --text-eyebrow: 13px;
+
+  /* Tracking */
+  --tracking-display: -0.035em;
+  --tracking-h2: -0.03em;
+  --tracking-eyebrow: 0.04em;
+
+  /* Entrelinha */
+  --leading-tight: 1.02;
+  --leading-body: 1.6;
+
+  /* Raios */
+  --radius-sm: 12px;
+  --radius-md: 24px;
+  --radius-lg: 38px;
+  --radius-xl: 48px;
+  --radius-pill: 999px;
+
+  /* Espaços (escala de 4) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Layout */
+  --content-max: 1120px;
+  --text-max: 720px;
+  --header-height: 56px;
+}
+
+/* Telas menores que 720px */
+@media (max-width: 719px) {
+  :root {
+    --text-display: 40px;
+    --text-h2: 34px;
+    --text-lead: 18px;
+  }
+}
