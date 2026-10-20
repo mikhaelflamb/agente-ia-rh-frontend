@@ -6,6 +6,17 @@
   gap: var(--space-5);
 }
 
+@media (min-width: 960px) {
+  .horizontal {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .horizontal .item {
+    flex-direction: column;
+  }
+}
+
 .item {
   display: flex;
   gap: var(--space-4);

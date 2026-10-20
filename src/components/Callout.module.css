@@ -1,0 +1,30 @@
+.callout {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-amber);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-amber) 8%, var(--color-paper));
+  color: var(--color-amber);
+}
+
+.icone {
+  flex-shrink: 0;
+  width: var(--space-5);
+  height: var(--space-5);
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-amber);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  font-weight: var(--weight-extrabold);
+}
+
+.texto {
+  margin: 0;
+}
+
+.texto strong {
+  font-weight: var(--weight-bold);
+}

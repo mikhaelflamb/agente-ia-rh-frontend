@@ -8,11 +8,13 @@ export interface Passo {
 
 interface Props {
   passos: Passo[]
+  /** Passos lado a lado no desktop (empilhados no celular) */
+  horizontal?: boolean
 }
 
-export function StepList({ passos }: Props) {
+export function StepList({ passos, horizontal = false }: Props) {
   return (
-    <ol className={styles.lista}>
+    <ol className={`${styles.lista} ${horizontal ? styles.horizontal : ''}`}>
       {passos.map((passo, i) => (
         <li key={i} className={styles.item}>
           <span className={styles.numero} aria-hidden="true">

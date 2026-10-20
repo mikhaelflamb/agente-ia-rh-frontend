@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 import styles from './Pill.module.css'
 
+export type VariantePill = 'zero' | 'embedding' | 'llm' | 'amber'
+
 interface Props {
-  variante?: 'zero' | 'embedding' | 'llm'
+  variante?: VariantePill
   children: ReactNode
 }
 

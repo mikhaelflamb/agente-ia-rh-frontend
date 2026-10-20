@@ -1,0 +1,5 @@
+/* Borda vermelha de 2px no card recomendado */
+.recomendado > * {
+  height: 100%;
+  border: 2px solid var(--color-red);
+}
