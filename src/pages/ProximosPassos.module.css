@@ -1,0 +1,22 @@
+.coluna {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-red);
+}
+
+.decisoes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Pílulas longas podem quebrar linha no celular */
+.decisoes span {
+  white-space: normal;
+}

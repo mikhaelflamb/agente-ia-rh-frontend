@@ -19,7 +19,7 @@ export function Card({ variante = 'padrao', icone, rotulo, titulo, texto, childr
         </span>
       )}
       {rotulo && <p className={styles.rotulo}>{rotulo}</p>}
-      {titulo && <h3 className={styles.titulo}>{titulo}</h3>}
+      {titulo && <p className={styles.titulo}>{titulo}</p>}
       {texto && <p className={styles.texto}>{texto}</p>}
       {children}
     </div>

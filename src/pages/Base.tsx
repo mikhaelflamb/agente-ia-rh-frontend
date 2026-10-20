@@ -4,6 +4,7 @@ import { Card } from '../components/Card'
 import { Pill, type VariantePill } from '../components/Pill'
 import { StepList } from '../components/StepList'
 import { base, itemExemplo, rotulosStatus, temas, type StatusTema } from '../content/base'
+import { comum } from '../content/interface'
 import p from './paginas.module.css'
 import styles from './Base.module.css'
 
@@ -51,7 +52,7 @@ export default function Base() {
               </li>
               <li>
                 <Pill>
-                  {c.campos.sensivel}: {item.sensivel ? 'sim' : 'não'}
+                  {c.campos.sensivel}: {item.sensivel ? comum.sim : comum.nao}
                 </Pill>
               </li>
               <li>
