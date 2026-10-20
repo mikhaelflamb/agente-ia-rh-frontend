@@ -1,0 +1,88 @@
+.esteira {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.faixa {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0 var(--recuo);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.embedding {
+  background: var(--color-pink);
+}
+
+.llm {
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+.numero {
+  flex-shrink: 0;
+  width: var(--space-6);
+  height: var(--space-6);
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-red);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  color: var(--color-red);
+}
+
+.llm .numero {
+  border-color: var(--color-paper);
+  background: transparent;
+  color: var(--color-paper);
+}
+
+.corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-strong);
+}
+
+.descricao {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.llm .titulo,
+.llm .descricao {
+  color: var(--color-paper);
+}
+
+/* Na faixa vermelha a pílula fica branca para manter contraste */
+.custo {
+  flex-shrink: 0;
+}
+
+.llm .custo > * {
+  border-color: var(--color-paper);
+  background: var(--color-paper);
+  color: var(--color-red);
+}
+
+@media (max-width: 719px) {
+  .faixa {
+    margin: 0 calc(var(--recuo) / 4);
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4);
+  }
+}

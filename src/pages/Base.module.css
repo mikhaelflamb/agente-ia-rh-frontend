@@ -1,0 +1,74 @@
+.colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.ficha {
+  margin: var(--space-4) 0 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ficha dt {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.ficha dd {
+  margin: 0;
+  color: var(--color-ink-strong);
+  font-weight: var(--weight-medium);
+}
+
+.rodape {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.rotulo {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-red);
+}
+
+.temas {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: var(--text-max);
+}
+
+.tema {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ordem {
+  width: var(--space-5);
+  font-weight: var(--weight-bold);
+  color: var(--color-red);
+}
+
+.nomeTema {
+  flex: 1;
+  font-weight: var(--weight-medium);
+  color: var(--color-ink-strong);
+}
+
+@media (max-width: 959px) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
