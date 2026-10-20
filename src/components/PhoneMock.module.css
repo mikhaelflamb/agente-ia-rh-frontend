@@ -1,0 +1,121 @@
+.moldura {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  border: 10px solid var(--color-ink);
+  border-radius: var(--radius-lg);
+  background: var(--color-ink);
+  overflow: hidden;
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-ink-strong) 35%, transparent);
+}
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-wine);
+  color: var(--color-paper);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-wine);
+  font-size: 12px;
+  font-weight: var(--weight-extrabold);
+}
+
+.nome {
+  margin: 0;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.conta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  opacity: 0.8;
+}
+
+.conversa {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.balao {
+  max-width: 82%;
+  padding: var(--space-2) var(--space-3);
+  font-size: 14px;
+  line-height: 1.45;
+  border-radius: 16px;
+}
+
+.colaborador {
+  align-self: flex-end;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-bottom-right-radius: 4px;
+}
+
+.agente {
+  align-self: flex-start;
+  background: var(--color-wine);
+  color: var(--color-paper);
+  border-bottom-left-radius: 4px;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.entrada {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.campo {
+  flex: 1;
+  padding: var(--space-2) var(--space-4);
+  font-size: 14px;
+  color: var(--color-muted);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+.enviar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-red);
+  color: var(--color-paper);
+}

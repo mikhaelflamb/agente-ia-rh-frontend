@@ -23,6 +23,23 @@
   text-wrap: balance;
 }
 
+.capa {
+  font-size: var(--text-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.linha {
+  display: block;
+}
+
+.extra {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
 .subtitulo {
   margin: var(--space-5) 0 0;
   font-size: var(--text-lead);

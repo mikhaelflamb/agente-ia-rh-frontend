@@ -1,0 +1,39 @@
+.celular {
+  margin-top: var(--space-8);
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.tituloSecao {
+  margin: 0 0 var(--space-7);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: var(--tracking-h2);
+  line-height: var(--leading-tight);
+  color: var(--color-ink-strong);
+  text-align: center;
+}
+
+.principios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 959px) {
+  .principios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  .numeros,
+  .principios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

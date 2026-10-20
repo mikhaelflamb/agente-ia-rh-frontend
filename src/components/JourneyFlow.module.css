@@ -1,0 +1,140 @@
+.fluxo {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--space-5);
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.principal {
+  position: relative;
+  display: flex;
+  min-height: 96px;
+}
+
+/* Traço horizontal até a próxima etapa */
+.comLigacao::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--space-5));
+  width: var(--space-5);
+  height: 2px;
+  background: var(--color-line-strong);
+}
+
+.caixa {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-4);
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  text-align: center;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.pergunta {
+  border: 2px dashed var(--color-red);
+  color: var(--color-wine);
+}
+
+.resposta {
+  background: var(--color-wine);
+  border-color: var(--color-wine);
+  color: var(--color-paper);
+}
+
+.alerta {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+  background: color-mix(in srgb, var(--color-amber) 8%, var(--color-paper));
+}
+
+.atendente {
+  border: 2px solid var(--color-red);
+  background: var(--color-pink);
+  color: var(--color-wine);
+}
+
+.ramo {
+  display: flex;
+  flex-direction: column;
+}
+
+.passo {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Traço vertical com a condição do desvio */
+.condicao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  color: var(--color-muted);
+}
+
+.condicao::before,
+.condicao::after {
+  content: "";
+  width: 2px;
+  height: var(--space-3);
+  background: var(--color-line-strong);
+}
+
+@media (max-width: 959px) {
+  .fluxo {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-5);
+  }
+
+  .coluna {
+    grid-column: 1 !important;
+  }
+
+  .principal {
+    min-height: 0;
+  }
+
+  /* No celular o traço principal fica vertical */
+  .comLigacao::after {
+    top: auto;
+    bottom: calc(-1 * var(--space-5));
+    left: 50%;
+    right: auto;
+    width: 2px;
+    height: var(--space-5);
+  }
+
+  .ramo {
+    margin-left: var(--space-6);
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--color-line-strong);
+    margin-bottom: var(--space-2);
+  }
+
+  .condicao {
+    align-items: flex-start;
+    padding: var(--space-2) 0;
+  }
+
+  .condicao::before,
+  .condicao::after {
+    display: none;
+  }
+}

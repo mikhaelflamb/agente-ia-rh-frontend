@@ -1,10 +1,65 @@
+import type { ReactNode } from 'react'
+import { BookCheck, History, Layers, MessageCircle, Sparkles, UserRound } from 'lucide-react'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { Section } from '../components/Section'
+import { ButtonLink } from '../components/ButtonLink'
+import { PhoneMock } from '../components/PhoneMock'
+import { Stat } from '../components/Stat'
+import { Card } from '../components/Card'
+import { visaoGeral, type IconePrincipio } from '../content/visaoGeral'
+import styles from './VisaoGeral.module.css'
+
+const tracoFino = { size: 20, strokeWidth: 1.5 }
+
+const icones: Record<IconePrincipio, ReactNode> = {
+  base: <BookCheck {...tracoFino} />,
+  conversa: <MessageCircle {...tracoFino} />,
+  ia: <Sparkles {...tracoFino} />,
+  perfil: <UserRound {...tracoFino} />,
+  incremental: <Layers {...tracoFino} />,
+  rastreavel: <History {...tracoFino} />,
+}
 
 export default function VisaoGeral() {
+  const c = visaoGeral
+
   return (
-    <Section>
-      <ScreenHeader rotulo="Em construção" titulo="Visão geral" subtitulo="Conteúdo desta tela chega na próxima fase." />
-    </Section>
+    <>
+      <Section>
+        <ScreenHeader rotulo={c.rotulo} titulo={c.titulo} subtitulo={c.subtitulo} capa>
+          {c.botoes.map((b) => (
+            <ButtonLink key={b.to} to={b.to} variante={b.variante}>
+              {b.rotulo}
+            </ButtonLink>
+          ))}
+        </ScreenHeader>
+        <div className={styles.celular}>
+          <PhoneMock mensagens={c.conversa} />
+        </div>
+      </Section>
+
+      <Section variante="surface">
+        <div className={styles.numeros}>
+          {c.numeros.map((n) => (
+            <Stat key={n.valor + n.legenda} valor={n.valor} legenda={n.legenda} />
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <h2 className={styles.tituloSecao}>{c.tituloPrincipios}</h2>
+        <div className={styles.principios}>
+          {c.principios.map((p) => (
+            <Card
+              key={p.titulo}
+              variante={p.variante}
+              icone={icones[p.icone]}
+              titulo={p.titulo}
+              texto={p.texto}
+            />
+          ))}
+        </div>
+      </Section>
+    </>
   )
 }
