@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { telas } from '../routes'
+import { paginacao } from '../content/interface'
 import styles from './Pager.module.css'
 
 export function Pager() {
@@ -11,7 +12,7 @@ export function Pager() {
   const proxima = telas[indice + 1]
 
   return (
-    <nav className={styles.pager} aria-label="Paginação entre telas">
+    <nav className={styles.pager} aria-label={paginacao.rotuloNav}>
       <div className={styles.lado}>
         {anterior && (
           <Link to={anterior.path} className={styles.botao}>
@@ -19,9 +20,7 @@ export function Pager() {
           </Link>
         )}
       </div>
-      <p className={styles.contador}>
-        {indice + 1} de {telas.length}
-      </p>
+      <p className={styles.contador}>{paginacao.contador(indice + 1, telas.length)}</p>
       <div className={`${styles.lado} ${styles.direita}`}>
         {proxima && (
           <Link to={proxima.path} className={styles.botao}>

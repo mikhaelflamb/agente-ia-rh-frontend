@@ -1,0 +1,56 @@
+.titulo {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-strong);
+}
+
+.texto {
+  margin: 0 0 var(--space-5);
+  color: var(--color-muted);
+}
+
+.mockTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.mockTitulo {
+  margin: 0;
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-strong);
+}
+
+.indicadores {
+  margin: 0 0 var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.indicador {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.indicador dt {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.indicador dd {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-wine);
+}
+
+.aviso {
+  margin: var(--space-3) 0 0;
+  font-size: 12px;
+  color: var(--color-muted);
+}

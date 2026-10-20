@@ -3,6 +3,7 @@ import { ScreenHeader } from '../components/ScreenHeader'
 import { Section } from '../components/Section'
 import { Pill } from '../components/Pill'
 import { fases } from '../content/fases'
+import { comum } from '../content/interface'
 import styles from './Fases.module.css'
 
 export default function Fases() {
@@ -21,7 +22,7 @@ export default function Fases() {
                 <p className={styles.texto}>{fase.texto}</p>
               </li>
               {fase.portao && (
-                <li className={styles.portao} aria-label={`Portão: ${fase.portao}`}>
+                <li className={styles.portao} aria-label={comum.portao(fase.portao)}>
                   <span className={styles.losango} aria-hidden="true" />
                   <span className={styles.nomePortao}>{fase.portao}</span>
                 </li>

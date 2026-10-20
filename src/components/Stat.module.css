@@ -12,6 +12,14 @@
   color: var(--color-wine);
 }
 
+.pequeno {
+  gap: var(--space-1);
+}
+
+.pequeno .valor {
+  font-size: 36px;
+}
+
 .legenda {
   margin: 0;
   color: var(--color-muted);

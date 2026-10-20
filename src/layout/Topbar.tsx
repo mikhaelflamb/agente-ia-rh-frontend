@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { telas } from '../routes'
+import { topo } from '../content/interface'
 import { useApiHealth } from '../hooks/useApiHealth'
 import styles from './Topbar.module.css'
 
@@ -10,15 +11,15 @@ export function Topbar() {
 
   const online = saude.tipo === 'ok'
   const rotuloApi =
-    saude.tipo === 'carregando' ? 'Verificando API' : online ? 'API conectada' : 'API offline'
+    saude.tipo === 'carregando' ? topo.api.carregando : online ? topo.api.online : topo.api.offline
 
   return (
     <header className={styles.topbar}>
       <div className={styles.inner}>
-        <NavLink to="/" className={styles.marca}>
+        <Link to="/" className={styles.marca}>
           <img src="/logo-flamboyant-icone.png" alt="" width={20} height={20} />
-          <span>Pessoas Flamboyant</span>
-        </NavLink>
+          <span>{topo.marca}</span>
+        </Link>
 
         <button
           type="button"
@@ -27,12 +28,12 @@ export function Topbar() {
           aria-controls="menu-telas"
           onClick={() => setAberto((v) => !v)}
         >
-          Menu
+          {topo.menu}
         </button>
 
         <nav
           id="menu-telas"
-          aria-label="Telas"
+          aria-label={topo.rotuloNav}
           className={`${styles.nav} ${aberto ? styles.navAberto : ''}`}
         >
           <ul className={styles.lista}>
@@ -54,11 +55,7 @@ export function Topbar() {
         <div className={styles.status} role="status" title={rotuloApi}>
           <span className={`${styles.ponto} ${online ? styles.pontoOk : ''}`} aria-hidden="true" />
           <span className={styles.statusTexto}>{rotuloApi}</span>
-          {online && (
-            <span className={styles.modo}>
-              Camada 7: {saude.dados.llm === 'claude' ? 'Claude' : 'Roteirizado'}
-            </span>
-          )}
+          {online && <span className={styles.modo}>{topo.camada7(saude.dados.llm)}</span>}
         </div>
       </div>
     </header>

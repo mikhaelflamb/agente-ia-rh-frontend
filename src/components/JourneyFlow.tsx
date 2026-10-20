@@ -1,4 +1,5 @@
 import type { EtapaJornada, RamoJornada } from '../content/jornada'
+import { comum } from '../content/interface'
 import styles from './JourneyFlow.module.css'
 
 interface Props {
@@ -17,7 +18,7 @@ function Caixa({ etapa }: { etapa: EtapaJornada }) {
 // Fluxograma da jornada em grid. Cada caixa tem id estável para destaque futuro
 export function JourneyFlow({ etapas, ramos }: Props) {
   return (
-    <div className={styles.fluxo} role="list" aria-label="Fluxo da jornada do colaborador">
+    <div className={styles.fluxo} role="list" aria-label={comum.fluxoJornada}>
       {etapas.map((etapa, coluna) => {
         const ramo = ramos.find((r) => r.origem === etapa.id)
         return (

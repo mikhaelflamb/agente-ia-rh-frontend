@@ -4,6 +4,7 @@ import { Pill } from '../components/Pill'
 import { Card } from '../components/Card'
 import { LayerPipeline } from '../components/LayerPipeline'
 import { arquitetura } from '../content/arquitetura'
+import { comum } from '../content/interface'
 import p from './paginas.module.css'
 import styles from './Arquitetura.module.css'
 
@@ -14,7 +15,7 @@ export default function Arquitetura() {
     <>
       <Section>
         <ScreenHeader rotulo={c.rotulo} titulo={c.titulo} subtitulo={c.subtitulo} />
-        <ul className={styles.legenda} aria-label="Legenda de custo">
+        <ul className={styles.legenda} aria-label={comum.legendaCusto}>
           {c.legenda.map((l) => (
             <li key={l.custo}>
               <Pill variante={l.custo}>{l.rotulo}</Pill>

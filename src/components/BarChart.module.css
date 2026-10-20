@@ -1,0 +1,25 @@
+.grafico {
+  margin: 0;
+}
+
+.titulo {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--color-muted);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.barra {
+  fill: var(--color-wine);
+}
+
+.rotulo {
+  font-size: 10px;
+  fill: var(--color-muted);
+}
