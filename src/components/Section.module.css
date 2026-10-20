@@ -1,0 +1,15 @@
+.surface {
+  background: var(--color-surface);
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-9) var(--space-4);
+}
+
+@media (max-width: 719px) {
+  .inner {
+    padding: var(--space-8) var(--space-4);
+  }
+}
