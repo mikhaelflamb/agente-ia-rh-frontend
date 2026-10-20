@@ -1,0 +1,28 @@
+.botao {
+  display: inline-block;
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  border: 2px solid var(--color-red);
+  border-radius: var(--radius-pill);
+}
+
+.cheio {
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+.cheio:hover {
+  background: var(--color-wine);
+  border-color: var(--color-wine);
+}
+
+.contorno {
+  background: var(--color-paper);
+  color: var(--color-red);
+}
+
+.contorno:hover {
+  background: var(--color-pink);
+}

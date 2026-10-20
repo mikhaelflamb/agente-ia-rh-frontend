@@ -1,0 +1,11 @@
+.fluxo {
+  margin-top: var(--space-8);
+}
+
+.nota {
+  margin: var(--space-7) auto 0;
+  max-width: var(--text-max);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+  text-align: center;
+}

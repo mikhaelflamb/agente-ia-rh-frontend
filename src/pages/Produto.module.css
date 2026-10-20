@@ -1,0 +1,61 @@
+.cards {
+  margin-top: var(--space-8);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.cabecalho {
+  margin-bottom: var(--space-7);
+  text-align: center;
+}
+
+.tituloSecao {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-strong);
+}
+
+.subtituloSecao {
+  margin: var(--space-2) 0 0;
+  color: var(--color-muted);
+}
+
+.indicadores {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+}
+
+.indicador {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.nome {
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-strong);
+}
+
+.descricao {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted);
+}
+
+@media (max-width: 959px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  .indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

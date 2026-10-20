@@ -1,0 +1,130 @@
+.linha {
+  list-style: none;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr) 72px) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.fase {
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+}
+
+.destaque {
+  border: 2px solid var(--color-red);
+  background: var(--color-pink);
+}
+
+.rotulo {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-red);
+}
+
+.nome {
+  margin: 0 0 var(--space-2);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  color: var(--color-ink-strong);
+}
+
+.texto {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.portao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-1);
+  text-align: center;
+}
+
+/* Traço que liga as fases passando pelo losango */
+.portao::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-line-strong);
+  z-index: 0;
+}
+
+.losango {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  margin-top: calc(var(--text-small) * 2.6);
+  transform: rotate(45deg);
+  border: 2px solid var(--color-red);
+  background: var(--color-paper);
+}
+
+.nomePortao {
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  color: var(--color-wine);
+}
+
+.tituloSecao {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-strong);
+  text-align: center;
+}
+
+.pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 959px) {
+  .linha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portao {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .portao::before {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--space-5) + 5px);
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .losango {
+    margin-top: 0;
+  }
+
+  .nomePortao {
+    font-size: var(--text-small);
+  }
+}
