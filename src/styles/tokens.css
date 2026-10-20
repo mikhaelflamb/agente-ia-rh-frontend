@@ -12,6 +12,7 @@
   --color-line-strong: #d9cfcc;
   --color-pink: #f3d9d7;
   --color-amber: #9a6412;
+  --color-green: #1f9d55; /* indicador de API conectada */
 
   /* Fonte */
   --font-family: "Montserrat", system-ui, sans-serif;

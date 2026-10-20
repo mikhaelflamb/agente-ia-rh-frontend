@@ -1,0 +1,32 @@
+.footer {
+  background: var(--color-surface);
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.texto {
+  margin: 0 0 var(--space-2);
+}
+
+.fontes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fontes a {
+  color: var(--color-muted);
+}
+
+.fontes a:hover {
+  color: var(--color-ink);
+}

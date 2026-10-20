@@ -1,0 +1,31 @@
+.header {
+  max-width: var(--text-max);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.rotulo {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: var(--tracking-h2);
+  line-height: var(--leading-tight);
+  color: var(--color-ink-strong);
+  text-wrap: balance;
+}
+
+.subtitulo {
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--color-muted);
+}
