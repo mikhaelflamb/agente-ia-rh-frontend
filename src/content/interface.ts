@@ -5,6 +5,7 @@ export const topo = {
   menu: 'Menu',
   rotuloNav: 'Telas',
   api: {
+    sigla: 'API',
     carregando: 'Verificando API',
     online: 'API conectada',
     offline: 'API offline',
