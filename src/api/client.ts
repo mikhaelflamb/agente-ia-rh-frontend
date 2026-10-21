@@ -68,6 +68,40 @@ export interface ChatResponse {
   llm: { modo: ModoLlm; modelo?: string; tokensEntrada?: number; tokensSaida?: number }
 }
 
+export interface PublicoItem {
+  contratos?: string[]
+  niveis?: string[]
+  areas?: string[]
+  unidades?: string[]
+}
+
+export interface ItemBaseApi {
+  id: string
+  area: string
+  tema: string
+  perguntaPrincipal: string
+  variacoes: string[]
+  respostaAprovada: string
+  /** Vazio: vale para todos */
+  publico: PublicoItem
+  sensivel: boolean
+  responsavelRevisao: string
+  /** AAAA-MM-DD */
+  revisadoEm: string
+  observacao?: string
+}
+
+export interface TemaApi {
+  ordem: number
+  nome: string
+  situacao: 'piloto' | 'a-preencher' | 'aguarda-definicoes'
+}
+
+export interface BaseResponse {
+  itens: ItemBaseApi[]
+  temas: TemaApi[]
+}
+
 const post = <T>(caminho: string, corpo: unknown) =>
   request<T>(caminho, { method: 'POST', body: JSON.stringify(corpo) })
 
@@ -75,5 +109,10 @@ export const api = {
   health: () => request<HealthResponse>('/api/health'),
   perfis: () => request<Perfil[]>('/api/perfis'),
   chat: (entrada: ChatRequest) => post<ChatResponse>('/api/chat', entrada),
+  base: (perfilId?: string) =>
+    request<BaseResponse>(
+      perfilId ? `/api/base?perfilId=${encodeURIComponent(perfilId)}` : '/api/base',
+    ),
+  temas: () => request<TemaApi[]>('/api/temas'),
   reiniciar: (sessaoId: string) => post<{ apagada: boolean }>('/api/chat/reiniciar', { sessaoId }),
 }

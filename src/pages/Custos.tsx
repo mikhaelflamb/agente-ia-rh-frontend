@@ -3,6 +3,7 @@ import { Section } from '../components/Section'
 import { Card } from '../components/Card'
 import { StepList } from '../components/StepList'
 import { Stat } from '../components/Stat'
+import { CalculadoraCustos } from '../components/CalculadoraCustos'
 import { custos } from '../content/custos'
 import { calcularCusto, formatarReal, formatarNumero } from '../lib/custos'
 import p from './paginas.module.css'
@@ -39,6 +40,9 @@ export default function Custos() {
               </Card>
             )
           })}
+        </div>
+        <div className={p.bloco}>
+          <CalculadoraCustos />
         </div>
       </Section>
 
