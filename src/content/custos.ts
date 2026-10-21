@@ -48,5 +48,26 @@ export const custos = {
       legenda: 'US$ por resposta (Claude Haiku 5.5).',
     },
   ],
-  nota: 'Custos fixos a levantar: número dedicado, verificação no Meta Business, hospedagem com HTTPS público, banco com busca vetorial e horas do RH. Preços conferidos em 21/10/2026.',
+  calculadora: {
+    titulo: 'Calcule com os seus números',
+    voltar: 'Voltar ao cenário médio',
+    perguntas: 'Perguntas por mês',
+    mensagensPorPergunta: 'Mensagens do bot por pergunta',
+    pctLlm: '% que chega à LLM',
+    identificacoes: 'Identificações por mês',
+    numeros: 'Números de WhatsApp',
+    opcaoNumeros: (n: number, gratis: string) =>
+      `${n} ${n === 1 ? 'número' : 'números'} · ${gratis} grátis`,
+    total: 'Total por mês',
+    porPergunta: (valor: string) => `${valor} por pergunta`,
+    rotuloBarra: (whatsapp: string, llm: string) =>
+      `Composição do total: WhatsApp ${whatsapp}, LLM ${llm}`,
+    mensagensPagas: 'Mensagens pagas',
+    deMensagens: (total: string) => `de ${total} enviadas`,
+    whatsapp: 'WhatsApp',
+    llm: 'LLM',
+    nota: (franquia: string, tarifa: string, cambio: string) =>
+      `Cada número tem ${franquia} mensagens de atendimento grátis por mês; acima disso, ${tarifa} por mensagem. O custo da LLM, em dólar, é convertido a ${cambio} por US$. Preços conferidos em 21/10/2026.`,
+  },
+  nota:'Custos fixos a levantar: número dedicado, verificação no Meta Business, hospedagem com HTTPS público, banco com busca vetorial e horas do RH. Preços conferidos em 21/10/2026.',
 }

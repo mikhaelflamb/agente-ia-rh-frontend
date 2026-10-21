@@ -1,4 +1,4 @@
-// Formato pensado para ser trocado pela resposta de GET /api/base na Fase 2
+// Dados de exemplo da tela Base: usados quando a API (GET /api/base e /api/temas) está offline
 
 export interface ItemBase {
   area: string
@@ -74,4 +74,20 @@ export const base = {
     { titulo: 'LLM só vê o filtrado', texto: 'Menos tokens, menos erro, auditável' },
   ],
   tituloTemas: 'Ordem dos temas',
+  offline: 'Mostrando dados de exemplo; a API está offline.',
+  /** Tema da ficha "UM ITEM DA BASE": o primeiro item dele vindo da API */
+  temaFicha: 'Vale Alimentação',
+  publicoTodos: 'todos',
+  personalizacao: {
+    titulo: 'Veja a personalização',
+    subtitulo:
+      'Escolha um perfil e veja só os itens que ele recebe. Repare no Plano de Saúde: cada perfil vê um plano diferente, ou nenhum.',
+    carregando: 'Carregando itens…',
+    erro: 'Não consegui carregar os itens deste perfil.',
+    vazio: 'Este número não recebe nenhum item: o canal é exclusivo para colaboradores cadastrados.',
+    total: (n: number) => `${n} ${n === 1 ? 'item' : 'itens'}`,
+    temaDestaque: 'Plano de Saúde',
+    destaque: 'Muda por perfil',
+    offline: 'A personalização precisa da API. Suba o back-end para ver os itens de cada perfil.',
+  },
 }
