@@ -1,16 +1,21 @@
 // Cálculo do custo variável mensal (WhatsApp + LLM). Funções puras: na Fase 5 alimentam a calculadora
 
+/** R$ por US$, para converter o custo da LLM (preços conferidos em 21/10/2026) */
+export const CAMBIO_REFERENCIA = 5.15
+
 export const PREMISSAS = {
   /** Mensagens do bot por pergunta, em média */
   mensagensPorPergunta: 2,
   /** Mensagens de atendimento grátis por mês por número */
   franquiaWhatsapp: 1000,
-  /** US$ por mensagem de atendimento acima da franquia */
-  precoMensagem: 0.0068,
+  /** R$ por mensagem de atendimento acima da franquia */
+  precoMensagem: 0.035,
   /** Fração das perguntas que chegam à LLM */
   fracaoLlm: 0.6,
-  /** US$ por resposta de LLM leve */
-  precoLlm: 0.005,
+  /** US$ por resposta do Claude Haiku 5.5 (3.500 tokens de entrada, 250 de saída, +30% pelo tokenizador) */
+  precoLlm: 0.0006,
+  /** R$ por US$ */
+  cambio: CAMBIO_REFERENCIA,
 } as const
 
 export interface EntradaCusto {
@@ -32,7 +37,7 @@ export function calcularCusto(
 ): ResultadoCusto {
   const mensagensBot = perguntas * p.mensagensPorPergunta + identificacoes
   const whatsapp = Math.max(0, mensagensBot - p.franquiaWhatsapp) * p.precoMensagem
-  const llm = perguntas * p.fracaoLlm * p.precoLlm
+  const llm = perguntas * p.fracaoLlm * p.precoLlm * p.cambio
   return { perguntas, mensagensBot, whatsapp, llm, total: whatsapp + llm }
 }
 
@@ -47,12 +52,7 @@ export function formatarNumero(valor: number): string {
   return inteiro.format(valor)
 }
 
-/** Valor de linha, arredondado a 10 centavos: 15,64 → "US$ 15,60" */
-export function formatarDolar(valor: number): string {
-  return `US$ ${centavos.format(Math.round(valor * 10) / 10)}`
-}
-
-/** Total aproximado em dólares inteiros: 20,14 → "~US$ 20" */
-export function formatarTotal(valor: number): string {
-  return `~US$ ${inteiro.format(Math.round(valor))}`
+/** Valor em reais com 2 casas, como a fórmula calcula: 83,28 → "R$ 83,28" */
+export function formatarReal(valor: number): string {
+  return `R$ ${centavos.format(valor)}`
 }

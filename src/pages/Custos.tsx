@@ -4,7 +4,7 @@ import { Card } from '../components/Card'
 import { StepList } from '../components/StepList'
 import { Stat } from '../components/Stat'
 import { custos } from '../content/custos'
-import { calcularCusto, formatarDolar, formatarNumero, formatarTotal } from '../lib/custos'
+import { calcularCusto, formatarReal, formatarNumero } from '../lib/custos'
 import p from './paginas.module.css'
 import styles from './Custos.module.css'
 
@@ -20,7 +20,7 @@ export default function Custos() {
             const r = calcularCusto(cenario)
             return (
               <Card key={cenario.rotulo} variante={cenario.destaque ? 'wine' : 'padrao'} rotulo={cenario.rotulo}>
-                <p className={styles.valor}>{formatarTotal(r.total)}</p>
+                <p className={styles.valor}>{formatarReal(r.total)}</p>
                 <p className={styles.periodo}>{c.porMes(formatarNumero(r.perguntas))}</p>
                 <dl className={styles.linhas}>
                   <div>
@@ -29,11 +29,11 @@ export default function Custos() {
                   </div>
                   <div>
                     <dt>{c.linhas.whatsapp}</dt>
-                    <dd>{formatarDolar(r.whatsapp)}</dd>
+                    <dd>{formatarReal(r.whatsapp)}</dd>
                   </div>
                   <div>
                     <dt>{c.linhas.llm}</dt>
-                    <dd>{formatarDolar(r.llm)}</dd>
+                    <dd>{formatarReal(r.llm)}</dd>
                   </div>
                 </dl>
               </Card>
