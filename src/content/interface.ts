@@ -51,3 +51,13 @@ export const comum = {
   legendaCusto: 'Legenda de custo',
   fluxoJornada: 'Fluxo da jornada do colaborador',
 }
+
+export const naoEncontrada = {
+  titulo: 'Página não encontrada',
+  rotulo: 'ERRO 404',
+  subtitulo: 'O endereço não corresponde a nenhuma das 11 telas. Volte ao início e use o menu do topo.',
+  botao: 'Ir para a Visão geral',
+}
+
+/** Título da aba do navegador */
+export const tituloAba = (tela: string) => `${tela} | Agente de IA de Pessoas`

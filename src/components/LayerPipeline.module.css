@@ -40,6 +40,12 @@
   background: var(--color-pink);
 }
 
+/* muted sobre pink fica em 4,3:1: na faixa pink a descrição usa vinho */
+.embedding .descricao,
+.tomAprovada .descricao {
+  color: var(--color-wine);
+}
+
 .llm,
 .tomLlm {
   background: var(--color-red);
@@ -144,21 +150,27 @@
   color: var(--color-muted);
 }
 
+/* Não alcançada: esmaecida por cor, não por opacidade, para o texto manter 4,5:1 */
 .pulou {
-  opacity: 0.35;
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
 }
 
-.comTrilha .pulou {
-  animation-name: acendeApagada;
+.pulou .titulo,
+.pulou .descricao,
+.pulou .estado {
+  color: var(--color-muted);
 }
 
-.pulou:hover,
-.pulou:focus-within {
-  opacity: 0.8;
+.pulou .numero {
+  border-color: var(--color-line-strong);
+  color: var(--color-muted);
 }
 
-.aberta {
-  opacity: 1;
+.pulou .custo > * {
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-muted);
 }
 
 .resolveu {
@@ -173,16 +185,6 @@
   from {
     opacity: 0;
     transform: translateY(-6px);
-  }
-}
-
-@keyframes acendeApagada {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 0.35;
   }
 }
 
@@ -232,12 +234,26 @@
 
 @media (max-width: 719px) {
   .faixa {
-    margin: 0 calc(var(--recuo) / 4);
+    margin: 0 calc(var(--recuo) / 8);
   }
 
   .cabeca {
     flex-wrap: wrap;
     padding: var(--space-3) var(--space-4);
+  }
+
+  /* Texto na linha inteira; estado, pílula e seta descem para a linha de baixo */
+  .corpo {
+    flex: 1 1 calc(100% - var(--space-6) - var(--space-4));
+  }
+
+  .estado {
+    margin-left: calc(var(--space-6) + var(--space-4));
+  }
+
+  .estado + .custo,
+  .numero + .corpo + .custo {
+    margin-left: auto;
   }
 
   .detalhe {

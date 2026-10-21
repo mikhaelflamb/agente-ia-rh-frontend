@@ -11,7 +11,7 @@ interface Props {
 // Botão em pílula que navega entre telas
 export function ButtonLink({ to, variante = 'cheio', children }: Props) {
   return (
-    <Link to={to} className={`${styles.botao} ${styles[variante]}`}>
+    <Link to={to} className={`${styles.botao} ${styles[variante]}`} data-imprimir="nao">
       {children}
     </Link>
   )

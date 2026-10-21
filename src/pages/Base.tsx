@@ -5,6 +5,7 @@ import { Card } from '../components/Card'
 import { Pill, type VariantePill } from '../components/Pill'
 import { StepList } from '../components/StepList'
 import { PersonalizacaoBase } from '../components/PersonalizacaoBase'
+import { Esqueleto } from '../components/Esqueleto'
 import {
   base,
   itemExemplo,
@@ -50,6 +51,7 @@ export default function Base() {
   const c = base
   const estado = useBase()
   const online = estado.tipo === 'ok'
+  const carregando = estado.tipo === 'carregando'
 
   const itemApi = online ? estado.itens.find((i) => i.tema.startsWith(c.temaFicha)) : undefined
   const item = itemApi ? paraFicha(itemApi) : itemExemplo
@@ -68,43 +70,49 @@ export default function Base() {
         )}
         <div className={`${styles.colunas} ${p.bloco}`}>
           <Card variante="outline" rotulo={c.rotuloItem}>
-            <dl className={styles.ficha}>
-              <div>
-                <dt>{c.campos.areaTema}</dt>
-                <dd>
-                  {item.area} / {item.tema}
-                </dd>
-              </div>
-              <div>
-                <dt>{c.campos.pergunta}</dt>
-                <dd>{item.pergunta}</dd>
-              </div>
-              <div>
-                <dt>{c.campos.variacoes}</dt>
-                <dd>{item.variacoes.join(' · ')}</dd>
-              </div>
-              <div>
-                <dt>{c.campos.resposta}</dt>
-                <dd>{item.resposta}</dd>
-              </div>
-            </dl>
-            <ul className={styles.rodape}>
-              <li>
-                <Pill>
-                  {c.campos.publico}: {item.publico}
-                </Pill>
-              </li>
-              <li>
-                <Pill>
-                  {c.campos.sensivel}: {item.sensivel ? comum.sim : comum.nao}
-                </Pill>
-              </li>
-              <li>
-                <Pill>
-                  {c.campos.revisao}: {item.revisao}
-                </Pill>
-              </li>
-            </ul>
+            {carregando ? (
+              <Esqueleto linhas={[45, 90, 70, 85, 60, 95, 40]} rotulo={c.carregando} />
+            ) : (
+              <>
+                <dl className={styles.ficha}>
+                  <div>
+                    <dt>{c.campos.areaTema}</dt>
+                    <dd>
+                      {item.area} / {item.tema}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{c.campos.pergunta}</dt>
+                    <dd>{item.pergunta}</dd>
+                  </div>
+                  <div>
+                    <dt>{c.campos.variacoes}</dt>
+                    <dd>{item.variacoes.join(' · ')}</dd>
+                  </div>
+                  <div>
+                    <dt>{c.campos.resposta}</dt>
+                    <dd>{item.resposta}</dd>
+                  </div>
+                </dl>
+                <ul className={styles.rodape}>
+                  <li>
+                    <Pill>
+                      {c.campos.publico}: {item.publico}
+                    </Pill>
+                  </li>
+                  <li>
+                    <Pill>
+                      {c.campos.sensivel}: {item.sensivel ? comum.sim : comum.nao}
+                    </Pill>
+                  </li>
+                  <li>
+                    <Pill>
+                      {c.campos.revisao}: {item.revisao}
+                    </Pill>
+                  </li>
+                </ul>
+              </>
+            )}
           </Card>
 
           <div>
@@ -126,15 +134,21 @@ export default function Base() {
 
       <Section>
         <h2 className={p.tituloSecao}>{c.tituloTemas}</h2>
-        <ol className={styles.temas}>
-          {temas.map((t) => (
-            <li key={t.ordem} className={styles.tema}>
-              <span className={styles.ordem}>{t.ordem}</span>
-              <span className={styles.nomeTema}>{t.tema}</span>
-              <Pill variante={variantePorStatus[t.status]}>{rotulosStatus[t.status]}</Pill>
-            </li>
-          ))}
-        </ol>
+        {carregando ? (
+          <div className={styles.temas}>
+            <Esqueleto linhas={[100, 100, 100, 100, 100, 100, 100, 100, 100]} rotulo={c.carregando} />
+          </div>
+        ) : (
+          <ol className={styles.temas}>
+            {temas.map((t) => (
+              <li key={t.ordem} className={styles.tema}>
+                <span className={styles.ordem}>{t.ordem}</span>
+                <span className={styles.nomeTema}>{t.tema}</span>
+                <Pill variante={variantePorStatus[t.status]}>{rotulosStatus[t.status]}</Pill>
+              </li>
+            ))}
+          </ol>
+        )}
       </Section>
     </>
   )

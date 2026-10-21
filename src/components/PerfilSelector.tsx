@@ -9,10 +9,12 @@ interface Props {
   onSelecionar: (id: string) => void
   /** Versão menor, sem cargo e contrato (mini simulador da Arquitetura) */
   compacto?: boolean
+  /** API fora: troca o "carregando" por uma orientação */
+  erro?: boolean
 }
 
 // Rádios nativos com aparência de pílula: setas do teclado e leitor de tela funcionam sem código extra
-export function PerfilSelector({ perfis, selecionado, onSelecionar, compacto = false }: Props) {
+export function PerfilSelector({ perfis, selecionado, onSelecionar, compacto = false, erro = false }: Props) {
   const t = simulador.perfis
   const id = useId()
   // "Número não cadastrado" sempre por último
@@ -32,7 +34,9 @@ export function PerfilSelector({ perfis, selecionado, onSelecionar, compacto = f
       </div>
 
       {perfis.length === 0 ? (
-        <p className={styles.aviso}>{t.carregando}</p>
+        <p className={styles.aviso} role="status">
+          {erro ? t.erro : t.carregando}
+        </p>
       ) : (
         <div className={styles.pilulas}>
           {ordenados.map((p) => (

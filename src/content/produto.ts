@@ -28,7 +28,7 @@ export const produto = {
     {
       rotulo: 'ÁREAS',
       titulo: 'DP primeiro.',
-      texto: 'Depois DHO, Comunicação, Segurança do Trabalho e Recrutamento & Seleção.',
+      texto: 'Depois, DHO, Comunicação, Segurança do Trabalho e Recrutamento & Seleção.',
     },
   ] satisfies ItemProduto[],
   tituloIndicadores: 'Indicadores de sucesso',

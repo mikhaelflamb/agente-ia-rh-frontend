@@ -42,7 +42,7 @@ export default function Arquitetura() {
               rodada={mensagens.length}
             />
           </div>
-          <div className={styles.lateral}>
+          <div className={styles.lateral} data-imprimir="nao">
             <MiniSimulador />
             {resultado && <SimulacaoPainel resultado={resultado} rodada={mensagens.length} comEsteira={false} />}
           </div>

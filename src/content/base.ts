@@ -75,6 +75,7 @@ export const base = {
   ],
   tituloTemas: 'Ordem dos temas',
   offline: 'Mostrando dados de exemplo; a API está offline.',
+  carregando: 'Carregando a base de conhecimento…',
   /** Tema da ficha "UM ITEM DA BASE": o primeiro item dele vindo da API */
   temaFicha: 'Vale Alimentação',
   publicoTodos: 'todos',
@@ -83,7 +84,7 @@ export const base = {
     subtitulo:
       'Escolha um perfil e veja só os itens que ele recebe. Repare no Plano de Saúde: cada perfil vê um plano diferente, ou nenhum.',
     carregando: 'Carregando itens…',
-    erro: 'Não consegui carregar os itens deste perfil.',
+    erro: 'Não consegui carregar os itens deste perfil. Confira se o back-end está rodando e recarregue a página.',
     vazio: 'Este número não recebe nenhum item: o canal é exclusivo para colaboradores cadastrados.',
     total: (n: number) => `${n} ${n === 1 ? 'item' : 'itens'}`,
     temaDestaque: 'Plano de Saúde',

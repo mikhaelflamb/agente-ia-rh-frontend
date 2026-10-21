@@ -93,7 +93,7 @@
 }
 
 .sistema {
-  color: var(--color-muted);
+  color: var(--color-ink);
   background: var(--color-line);
   text-align: center;
 }

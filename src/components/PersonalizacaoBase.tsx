@@ -26,14 +26,20 @@ function agrupar(itens: ItemBaseApi[], temas: TemaApi[]) {
 export function PersonalizacaoBase({ temas }: Props) {
   const t = base.personalizacao
   // Perfis vêm do simulador, mas a escolha aqui é local: não reinicia a conversa do celular
-  const { perfis } = useSimulador()
+  const { perfis, apiOffline } = useSimulador()
   const [escolhido, setEscolhido] = useState<string | null>(null)
   const perfilId = escolhido ?? perfis.find((p) => p.id === 'bruno')?.id ?? perfis[0]?.id ?? null
   const estado = useItensDoPerfil(perfilId)
 
+  if (!perfilId) {
+    return <PerfilSelector perfis={perfis} selecionado={null} onSelecionar={setEscolhido} erro={apiOffline} />
+  }
+
   return (
     <div className={styles.bloco}>
-      <PerfilSelector perfis={perfis} selecionado={perfilId} onSelecionar={setEscolhido} />
+      <div data-imprimir="nao">
+        <PerfilSelector perfis={perfis} selecionado={perfilId} onSelecionar={setEscolhido} erro={apiOffline} />
+      </div>
 
       <div aria-live="polite" aria-busy={estado.tipo === 'carregando'}>
         {estado.tipo === 'carregando' && <p className={styles.aviso}>{t.carregando}</p>}

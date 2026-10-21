@@ -122,13 +122,17 @@
   outline-offset: 2px;
 }
 
-.fora {
-  opacity: 0.35;
+/* Fora do caminho: esmaecido por cor, não por opacidade, para o texto manter 4,5:1 */
+.caixa.fora {
+  color: var(--color-muted);
+  background: var(--color-paper);
+  border: 1px dashed var(--color-line-strong);
 }
 
-.fora:hover,
-.fora[aria-pressed="true"] {
-  opacity: 0.8;
+.caixa.fora:hover,
+.caixa.fora[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--color-muted);
 }
 
 .ligacaoAtiva::after,
@@ -141,8 +145,9 @@
   color: var(--color-red);
 }
 
-.passoFora .condicao {
-  opacity: 0.35;
+.passoFora .condicao::before,
+.passoFora .condicao::after {
+  background: var(--color-line);
 }
 
 @media (prefers-reduced-motion: reduce) {

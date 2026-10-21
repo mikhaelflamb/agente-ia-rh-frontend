@@ -103,18 +103,18 @@ export const jornada = {
     },
     certeza: {
       oQue: 'A pergunta é comparada com as perguntas aprovadas pelo RH para aquele perfil. Se uma delas é bem parecida, a resposta sai pronta. Se só há itens próximos, a IA redige a partir deles. Se nada serve, não há certeza.',
-      ia: 'Em parte. A busca é por similaridade (camada 6), e só os casos sem resposta pronta vão para a LLM (camada 7).',
+      ia: 'Em parte. A busca é por similaridade (camada 6) e só os casos sem resposta pronta vão para a LLM (camada 7).',
       exemplo: null,
     },
     resposta: {
       oQue: 'O colaborador recebe a resposta no tom do RH, com os dados do perfil dele. Uma resposta aprovada é enviada como o RH escreveu. Uma resposta gerada usa só os trechos que o perfil pode ver.',
       ia: 'Só quando a resposta é gerada (camada 7). Respostas aprovadas não chamam a LLM.',
-      exemplo: 'Boa pergunta, Bruno. O seu plano é o CEN1 Nacional Enfermaria, da Bradesco Seguros. A mensalidade é de R$ 430,68, e o desconto em folha vai de 8% a 25%, conforme a faixa salarial.',
+      exemplo: 'Boa pergunta, Bruno. O seu plano é o CEN1 Nacional Enfermaria, da Bradesco Seguros. A mensalidade é de R$ 430,68 e o desconto em folha vai de 8% a 25%, conforme a faixa salarial.',
     },
     'nao-cadastrado': {
       oQue: 'O número não está no cadastro. O bot explica que o canal é exclusivo para colaboradores, orienta a atualizar o telefone no DP e não responde mais nada.',
       ia: 'Não. É uma mensagem fixa (camada 2).',
-      exemplo: 'Olá! Este é um canal exclusivo para colaboradores, e não encontrei o seu número no nosso cadastro. Se você é colaborador, procure o Departamento Pessoal para atualizar o seu telefone.',
+      exemplo: 'Olá! Este é um canal exclusivo para colaboradores e não encontrei o seu número no nosso cadastro. Se você é colaborador, procure o Departamento Pessoal para atualizar o seu telefone.',
     },
     bloqueio: {
       oQue: 'Depois de 3 confirmações erradas, o canal é bloqueado para aquele número e o RH recebe um alerta. A liberação é feita pelo DP.',
@@ -128,7 +128,7 @@ export const jornada = {
     },
     atendente: {
       oQue: 'Uma pessoa do DP assume a conversa no mesmo WhatsApp. Enquanto isso, o bot só encaminha as mensagens. O colaborador volta ao bot escrevendo "encerrar atendimento".',
-      ia: 'Não. O pedido de atendente é reconhecido por regra (camada 4), e o atendimento é humano (camada 3).',
+      ia: 'Não. O pedido de atendente é reconhecido por regra (camada 4) e o atendimento é humano (camada 3).',
       exemplo: 'Certo, Bruno. Vou chamar uma pessoa da equipe de Pessoas para continuar com você. O atendimento humano funciona de segunda a sexta, das 8h às 18h.',
     },
   } satisfies Record<IdEtapa, { oQue: string; ia: string; exemplo: string | null }>,

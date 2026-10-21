@@ -73,7 +73,7 @@ export function LayerPipeline({
             key={c.numero}
             id={`camada-${c.numero}`}
             data-camada={c.numero}
-            className={`${styles.faixa} ${cor} ${expandida ? styles.aberta : ''}`}
+            className={`${styles.faixa} ${cor}`}
             style={{ '--recuo': `${recuo(c.numero)}px`, '--atraso': `${i * 80}ms` } as CSSProperties}
           >
             <button

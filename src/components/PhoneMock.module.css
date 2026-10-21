@@ -155,7 +155,9 @@
 }
 
 .rolagem {
-  height: 440px;
+  /* Com o teclado aberto, dvh encolhe: a conversa encolhe junto e o campo continua à vista */
+  height: min(440px, 50dvh);
+  min-height: 220px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -166,7 +168,7 @@
 
 .exemplo .conversa {
   padding-top: 0;
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 .aviso {
@@ -207,7 +209,7 @@
   margin-top: 2px;
   font-size: 10px;
   text-align: right;
-  opacity: 0.6;
+  opacity: 0.75;
 }
 
 .origem {
@@ -224,7 +226,7 @@
   padding: var(--space-1) var(--space-3);
   font-size: 12px;
   text-align: center;
-  color: var(--color-muted);
+  color: var(--color-ink);
   background: var(--color-line);
   border-radius: var(--radius-sm);
 }
@@ -273,6 +275,7 @@
 
 input.campo {
   min-width: 0;
+  scroll-margin-block: var(--space-7);
   font: inherit;
   font-size: 14px;
   color: var(--color-ink);
@@ -336,4 +339,14 @@ button.enviar:disabled {
 .destaque:hover:not(:disabled) {
   color: var(--color-paper);
   background: var(--color-wine);
+}
+
+.offline {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-amber) 14%, var(--color-paper));
+  border-bottom: 1px solid color-mix(in srgb, var(--color-amber) 40%, var(--color-paper));
 }

@@ -62,7 +62,9 @@
 }
 
 .pulou {
-  opacity: 0.35;
+  color: var(--color-muted);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-line);
 }
 
 .resolveu {
@@ -93,21 +95,6 @@
   from {
     opacity: 0;
     transform: translateY(-4px);
-  }
-}
-
-/* As não alcançadas terminam em opacidade baixa, não em 1 */
-.pulou {
-  animation-name: entraApagada;
-}
-
-@keyframes entraApagada {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 0.35;
   }
 }
 

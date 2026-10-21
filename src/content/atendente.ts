@@ -13,7 +13,7 @@ export const atendente = {
   aviso: {
     destaque: 'Ponto a alinhar com o RH.',
     texto:
-      'O consolidado de 20/10 prevê só o envio do contato da área. Este modelo exige pessoas escaladas, horário e um painel, e precisa ser confirmado com a Renata antes do desenvolvimento.',
+      'O consolidado de 20/10 prevê só o envio do contato da área. Este modelo exige pessoas escaladas, horário e um painel e precisa ser confirmado com a Renata antes do desenvolvimento.',
   },
   tituloPainel: 'Painel de atendimento',
   opcoesPainel: [
