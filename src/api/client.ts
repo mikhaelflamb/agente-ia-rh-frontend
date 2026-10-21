@@ -22,6 +22,58 @@ export interface HealthResponse {
   horario: string
 }
 
+export interface Perfil {
+  id: string
+  nome: string
+  /** Ausente no "Número não cadastrado" */
+  primeiroNome?: string
+  telefone: string
+  cadastrado: boolean
+  cargo?: string
+  nivel?: string
+  contrato?: string
+  area?: string
+  unidade?: string
+  ficticio: boolean
+}
+
+export type NumeroCamada = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+
+export interface PassoTrilha {
+  camada: NumeroCamada
+  nome: string
+  resultado: 'passou' | 'resolveu' | 'pulou'
+}
+
+export type ModoLlm = 'claude' | 'roteirizado' | 'fallback' | 'orcamento-esgotado'
+
+export interface ChatRequest {
+  perfilId: string
+  mensagem: string
+  sessaoId?: string
+}
+
+export interface ChatResponse {
+  sessaoId: string
+  respostas: string[]
+  camada: NumeroCamada
+  trilha: PassoTrilha[]
+  estadoSessao: 'aguardando-confirmacao' | 'identificado' | 'bloqueado' | 'com-atendente'
+  /** 0 a 1 */
+  confianca?: number
+  itensUsados?: { id: string; tema: string; perguntaPrincipal: string }[]
+  transbordo: boolean
+  custo: { mensagensBot: number; llmUsd: number }
+  /** Sempre presente: sem chamada à LLM, traz só o modo configurado */
+  llm: { modo: ModoLlm; modelo?: string; tokensEntrada?: number; tokensSaida?: number }
+}
+
+const post = <T>(caminho: string, corpo: unknown) =>
+  request<T>(caminho, { method: 'POST', body: JSON.stringify(corpo) })
+
 export const api = {
   health: () => request<HealthResponse>('/api/health'),
+  perfis: () => request<Perfil[]>('/api/perfis'),
+  chat: (entrada: ChatRequest) => post<ChatResponse>('/api/chat', entrada),
+  reiniciar: (sessaoId: string) => post<{ apagada: boolean }>('/api/chat/reiniciar', { sessaoId }),
 }

@@ -1,0 +1,138 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { api, type Perfil } from '../api/client'
+import { simulador as textos } from '../content/simulador'
+import {
+  SimuladorContexto,
+  type AutorMensagem,
+  type MensagemSimulador,
+  type ResultadoSimulador,
+  type Simulador,
+} from './contexto'
+
+const formatoHora = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
+
+let proximoId = 1
+function novaMensagem(
+  autor: AutorMensagem,
+  texto: string,
+  origem?: MensagemSimulador['origem'],
+): MensagemSimulador {
+  return { id: proximoId++, autor, texto, hora: formatoHora.format(new Date()), origem }
+}
+
+// Estado do simulador fica acima das rotas: sobrevive à troca de tela
+export function SimuladorProvider({ children }: { children: ReactNode }) {
+  const [perfis, setPerfis] = useState<Perfil[]>([])
+  const [perfil, setPerfil] = useState<Perfil | null>(null)
+  const [sessaoId, setSessaoId] = useState<string | null>(null)
+  const [mensagens, setMensagens] = useState<MensagemSimulador[]>([])
+  const [resultado, setResultado] = useState<ResultadoSimulador | null>(null)
+  const [carregando, setCarregando] = useState(false)
+  const [erro, setErro] = useState<string | null>(null)
+
+  // Cada troca de perfil ou reinício abre uma nova "conversa"; respostas da anterior são descartadas
+  const conversa = useRef(0)
+
+  useEffect(() => {
+    let ativo = true
+    api
+      .perfis()
+      .then((lista) => {
+        if (!ativo) return
+        setPerfis(lista)
+        setPerfil((atual) => atual ?? lista[0] ?? null)
+      })
+      .catch(() => {
+        if (ativo) setErro(textos.perfis.erro)
+      })
+    return () => {
+      ativo = false
+    }
+  }, [])
+
+  const limpar = useCallback(() => {
+    conversa.current += 1
+    if (sessaoId) api.reiniciar(sessaoId).catch(() => {})
+    setSessaoId(null)
+    setMensagens([])
+    setResultado(null)
+    setCarregando(false)
+    setErro(null)
+  }, [sessaoId])
+
+  const selecionarPerfil = useCallback(
+    (id: string) => {
+      const novo = perfis.find((p) => p.id === id)
+      if (!novo || novo.id === perfil?.id) return
+      limpar()
+      setPerfil(novo)
+    },
+    [perfis, perfil, limpar],
+  )
+
+  const enviar = useCallback(
+    (texto: string) => {
+      const mensagem = texto.trim()
+      if (!mensagem || !perfil || carregando) return
+
+      const atual = conversa.current
+      setMensagens((m) => [...m, novaMensagem('colaborador', mensagem)])
+      setCarregando(true)
+      setErro(null)
+
+      api
+        .chat({ perfilId: perfil.id, mensagem, sessaoId: sessaoId ?? undefined })
+        .then((r) => {
+          if (conversa.current !== atual) return
+          const nomeCamada = r.trilha.find((p) => p.camada === r.camada)?.nome ?? ''
+          const origem = { camada: r.camada, nomeCamada, confianca: r.confianca, llm: r.llm }
+          setSessaoId(r.sessaoId)
+          setResultado({
+            camada: r.camada,
+            trilha: r.trilha,
+            confianca: r.confianca,
+            custo: r.custo,
+            llm: r.llm,
+            itensUsados: r.itensUsados,
+            estadoSessao: r.estadoSessao,
+            transbordo: r.transbordo,
+          })
+          setMensagens((m) => [
+            ...m,
+            // A origem vale para a resposta inteira: fica só sob o último balão
+            ...r.respostas.map((t, i) =>
+              novaMensagem('agente', t, i === r.respostas.length - 1 ? origem : undefined),
+            ),
+            ...(r.transbordo ? [novaMensagem('sistema', textos.sistema.transbordo)] : []),
+          ])
+        })
+        .catch(() => {
+          if (conversa.current !== atual) return
+          setErro(textos.sistema.erroRede)
+          setMensagens((m) => [...m, novaMensagem('sistema', textos.sistema.erroRede)])
+        })
+        .finally(() => {
+          if (conversa.current === atual) setCarregando(false)
+        })
+    },
+    [perfil, sessaoId, carregando],
+  )
+
+  const valor = useMemo<Simulador>(
+    () => ({
+      perfis,
+      perfil,
+      sessaoId,
+      mensagens,
+      resultado,
+      carregando,
+      erro,
+      selecionarPerfil,
+      enviar,
+      reiniciar: limpar,
+    }),
+    [perfis, perfil, sessaoId, mensagens, resultado, carregando, erro, selecionarPerfil, enviar, limpar],
+  )
+
+  return <SimuladorContexto.Provider value={valor}>{children}</SimuladorContexto.Provider>
+}
