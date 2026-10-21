@@ -29,6 +29,9 @@
 
 .caixa {
   flex: 1;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 200ms ease, box-shadow 200ms ease, transform 120ms ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -97,6 +100,61 @@
   background: var(--color-line-strong);
 }
 
+/* Interação */
+
+.caixa:hover {
+  transform: translateY(-1px);
+}
+
+.caixa:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.caixa[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--color-paper), 0 0 0 5px var(--color-ink);
+}
+
+/* Caminho da última mensagem do simulador */
+
+.noCaminho {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.fora {
+  opacity: 0.35;
+}
+
+.fora:hover,
+.fora[aria-pressed="true"] {
+  opacity: 0.8;
+}
+
+.ligacaoAtiva::after,
+.passoAtivo .condicao::before,
+.passoAtivo .condicao::after {
+  background: var(--color-red);
+}
+
+.passoAtivo .condicao {
+  color: var(--color-red);
+}
+
+.passoFora .condicao {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caixa {
+    transition: none;
+  }
+
+  .caixa:hover {
+    transform: none;
+  }
+}
+
 @media (max-width: 959px) {
   .fluxo {
     grid-template-columns: minmax(0, 1fr);
@@ -136,5 +194,9 @@
   .condicao::before,
   .condicao::after {
     display: none;
+  }
+
+  .ramoAtivo {
+    border-left-color: var(--color-red);
   }
 }

@@ -96,6 +96,8 @@ export function SimuladorProvider({ children }: { children: ReactNode }) {
             itensUsados: r.itensUsados,
             estadoSessao: r.estadoSessao,
             transbordo: r.transbordo,
+            pergunta: mensagem,
+            perfil: { id: perfil.id, nome: perfil.nome, cadastrado: perfil.cadastrado },
           })
           setMensagens((m) => [
             ...m,

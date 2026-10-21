@@ -4,12 +4,15 @@ import { arquitetura } from '../content/arquitetura'
 import { simulador as textos } from '../content/simulador'
 import { CAMBIO_REFERENCIA, PREMISSAS } from '../lib/custos'
 import type { ResultadoSimulador } from '../simulador/contexto'
+import { tomResolveu } from '../simulador/trilha'
 import styles from './SimulacaoPainel.module.css'
 
 interface Props {
   resultado: ResultadoSimulador | null
   /** Muda a cada resposta: reinicia a animação da esteira */
   rodada: number
+  /** false na Arquitetura, onde a esteira grande já acende */
+  comEsteira?: boolean
 }
 
 const porcentagem = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 0 })
@@ -21,14 +24,9 @@ const reais = new Intl.NumberFormat('pt-BR', {
   maximumFractionDigits: 4,
 })
 
-// Cor do destaque da camada que resolveu: 7 (LLM) vermelho, 6 (aprovadas) pink, demais vinho
-function corResolveu(camada: number) {
-  if (camada === 7) return styles.llm
-  if (camada === 6) return styles.aprovada
-  return styles.regra
-}
+const tons = { llm: styles.llm, aprovada: styles.aprovada, regra: styles.regra }
 
-export function SimulacaoPainel({ resultado, rodada }: Props) {
+export function SimulacaoPainel({ resultado, rodada, comEsteira = true }: Props) {
   const t = textos.painel
 
   return (
@@ -37,28 +35,40 @@ export function SimulacaoPainel({ resultado, rodada }: Props) {
         {t.titulo}
       </h2>
 
-      <ol key={rodada} className={styles.esteira} aria-label={t.rotuloEsteira}>
-        {arquitetura.camadas.map((c, i) => {
-          const passo = resultado?.trilha.find((p) => p.camada === c.numero)
-          const estado = passo?.resultado ?? 'pulou'
-          const classe =
-            estado === 'resolveu' ? `${styles.resolveu} ${corResolveu(c.numero)}` : styles[estado]
-          return (
-            <li
-              key={c.numero}
-              className={`${styles.camada} ${resultado ? classe : ''}`}
-              style={{ '--atraso': `${i * 70}ms` } as CSSProperties}
-            >
-              <span className={styles.numero}>{c.numero}</span>
-              <span className={styles.nome}>{c.titulo}</span>
-              {resultado && <span className={styles.estado}>{t.resultados[estado]}</span>}
-            </li>
-          )
-        })}
-      </ol>
+      {comEsteira && (
+        <ol key={rodada} className={styles.esteira} aria-label={t.rotuloEsteira}>
+          {arquitetura.camadas.map((c, i) => {
+            const passo = resultado?.trilha.find((p) => p.camada === c.numero)
+            const estado = passo?.resultado ?? 'pulou'
+            const classe =
+              estado === 'resolveu' ? `${styles.resolveu} ${tons[tomResolveu(c.numero)]}` : styles[estado]
+            return (
+              <li
+                key={c.numero}
+                className={`${styles.camada} ${resultado ? classe : ''}`}
+                style={{ '--atraso': `${i * 70}ms` } as CSSProperties}
+              >
+                <span className={styles.numero}>{c.numero}</span>
+                <span className={styles.nome}>{c.titulo}</span>
+                {resultado && <span className={styles.estado}>{t.resultados[estado]}</span>}
+              </li>
+            )
+          })}
+        </ol>
+      )}
 
       {resultado ? (
         <dl className={styles.detalhes}>
+          <div>
+            <dt>{t.camada}</dt>
+            <dd>
+              {textos.origem(
+                resultado.camada,
+                resultado.trilha.find((p) => p.camada === resultado.camada)?.nome ?? '',
+              )}
+            </dd>
+          </div>
+
           <div>
             <dt>{t.confianca}</dt>
             {resultado.confianca !== undefined ? (
@@ -115,9 +125,11 @@ export function SimulacaoPainel({ resultado, rodada }: Props) {
         <p className={styles.vazio}>{t.vazio}</p>
       )}
 
-      <Link to="/arquitetura" className={styles.link}>
-        {t.verEsteira} →
-      </Link>
+      {comEsteira && (
+        <Link to="/arquitetura" className={styles.link}>
+          {t.verEsteira} →
+        </Link>
+      )}
     </aside>
   )
 }

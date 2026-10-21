@@ -17,7 +17,11 @@ export interface MensagemSimulador {
 export type ResultadoSimulador = Pick<
   ChatResponse,
   'camada' | 'trilha' | 'confianca' | 'custo' | 'llm' | 'itensUsados' | 'estadoSessao' | 'transbordo'
->
+> & {
+  /** Mensagem do colaborador que gerou este resultado */
+  pergunta: string
+  perfil: Pick<Perfil, 'id' | 'nome' | 'cadastrado'>
+}
 
 export interface Simulador {
   perfis: Perfil[]

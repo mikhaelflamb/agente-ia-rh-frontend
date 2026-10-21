@@ -7,22 +7,47 @@
 }
 
 .faixa {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin: 0 var(--recuo);
-  padding: var(--space-4) var(--space-5);
+  /* Funil mais suave: a esteira divide a largura com o simulador */
+  margin: 0 calc(var(--recuo) * 0.6);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-ink);
+  transition: opacity 200ms ease;
 }
 
-.embedding {
+.cabeca {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.cabeca:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.embedding,
+.tomAprovada {
   background: var(--color-pink);
 }
 
-.llm {
+.llm,
+.tomLlm {
   background: var(--color-red);
+  color: var(--color-paper);
+}
+
+.tomRegra {
+  background: var(--color-wine);
   color: var(--color-paper);
 }
 
@@ -40,7 +65,9 @@
   color: var(--color-red);
 }
 
-.llm .numero {
+.llm .numero,
+.tomLlm .numero,
+.tomRegra .numero {
   border-color: var(--color-paper);
   background: transparent;
   color: var(--color-paper);
@@ -49,40 +76,172 @@
 .corpo {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .titulo {
-  margin: 0;
   font-weight: var(--weight-semibold);
   color: var(--color-ink-strong);
 }
 
 .descricao {
-  margin: 0;
   font-size: 14px;
   color: var(--color-muted);
 }
 
 .llm .titulo,
-.llm .descricao {
+.llm .descricao,
+.tomLlm .titulo,
+.tomLlm .descricao,
+.tomRegra .titulo,
+.tomRegra .descricao {
   color: var(--color-paper);
 }
 
-/* Na faixa vermelha a pílula fica branca para manter contraste */
+/* Na faixa escura a pílula fica branca para manter contraste */
 .custo {
   flex-shrink: 0;
 }
 
-.llm .custo > * {
+.llm .custo > *,
+.tomLlm .custo > *,
+.tomRegra .custo > * {
   border-color: var(--color-paper);
   background: var(--color-paper);
   color: var(--color-red);
 }
 
+.seta {
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: transform 200ms ease;
+}
+
+.setaAberta {
+  transform: rotate(180deg);
+}
+
+/* Trilha da última mensagem */
+
+.estado {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: var(--weight-semibold);
+  opacity: 0.8;
+}
+
+.comTrilha .faixa {
+  animation: acende 320ms ease-out backwards;
+  animation-delay: var(--atraso);
+}
+
+.passou {
+  background: var(--color-surface);
+}
+
+.passou .titulo {
+  color: var(--color-muted);
+}
+
+.pulou {
+  opacity: 0.35;
+}
+
+.comTrilha .pulou {
+  animation-name: acendeApagada;
+}
+
+.pulou:hover,
+.pulou:focus-within {
+  opacity: 0.8;
+}
+
+.aberta {
+  opacity: 1;
+}
+
+.resolveu {
+  box-shadow: 0 0 0 2px var(--color-ink-strong);
+}
+
+.resolveu .titulo {
+  font-weight: var(--weight-extrabold);
+}
+
+@keyframes acende {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes acendeApagada {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* Detalhe da camada */
+
+.detalhe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-5);
+  margin: 0 var(--space-5) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border-radius: var(--radius-sm);
+}
+
+.rotulo {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.texto,
+.exemplos {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.exemplos {
+  padding-left: var(--space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comTrilha .faixa {
+    animation: none;
+  }
+
+  .seta,
+  .faixa {
+    transition: none;
+  }
+}
+
 @media (max-width: 719px) {
   .faixa {
     margin: 0 calc(var(--recuo) / 4);
+  }
+
+  .cabeca {
     flex-wrap: wrap;
     padding: var(--space-3) var(--space-4);
+  }
+
+  .detalhe {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 var(--space-3) var(--space-3);
   }
 }

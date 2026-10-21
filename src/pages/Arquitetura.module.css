@@ -8,7 +8,22 @@
   gap: var(--space-2);
 }
 
-.esteira {
-  max-width: 880px;
-  margin: var(--space-7) auto 0;
+.colunas {
+  margin-top: var(--space-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (max-width: 1099px) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
