@@ -7,9 +7,9 @@ export interface Cenario extends EntradaCusto {
 
 export const custos = {
   rotulo: 'CUSTOS OPERACIONAIS',
-  titulo: 'Dezenas de dólares por mês.',
+  titulo: 'Menos de R$ 200 por mês.',
   subtitulo:
-    'Com até 550 colaboradores, o custo variável (WhatsApp + LLM) fica baixo mesmo em uso alto. O custo relevante está no desenvolvimento, na hospedagem e nas horas do RH.',
+    'Com até 550 colaboradores, o custo variável fica baixo mesmo em uso alto. O WhatsApp é quase todo o custo; a IA fica abaixo de R$ 6 por mês.',
   cenarios: [
     { rotulo: 'CENÁRIO BAIXO', perguntas: 500, identificacoes: 200 },
     { rotulo: 'CENÁRIO MÉDIO · REFERÊNCIA', perguntas: 1500, identificacoes: 300, destaque: true },
@@ -29,7 +29,7 @@ export const custos = {
     },
     {
       titulo:
-        '1.000 mensagens de atendimento grátis por mês por número; acima disso, cerca de US$ 0,0068 por mensagem.',
+        '1.000 mensagens de atendimento grátis por mês por número; acima disso, cerca de R$ 0,035 por mensagem, com desconto por volume.',
     },
     {
       titulo:
@@ -44,9 +44,9 @@ export const custos = {
       legenda: 'das perguntas chegam à LLM; o resto é regra ou resposta aprovada.',
     },
     {
-      valor: '0,005',
-      legenda: 'US$ por resposta de LLM leve (3.500 tokens de entrada, 250 de saída).',
+      valor: '0,0006',
+      legenda: 'US$ por resposta (Claude Haiku 5.5).',
     },
   ],
-  nota: 'Custos fixos a levantar: número dedicado, verificação no Meta Business, hospedagem com HTTPS público, banco com busca vetorial e horas do RH.',
+  nota: 'Custos fixos a levantar: número dedicado, verificação no Meta Business, hospedagem com HTTPS público, banco com busca vetorial e horas do RH. Preços conferidos em 21/10/2026.',
 }
