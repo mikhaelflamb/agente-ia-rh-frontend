@@ -8,11 +8,13 @@
 }
 
 .inner {
+  max-width: var(--content-max);
   height: 100%;
-  padding: 0 var(--space-5);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: 28px;
 }
 
 .marca {
@@ -28,22 +30,29 @@
 
 .nav {
   flex: 1;
+  align-self: stretch;
   display: flex;
-  justify-content: flex-end;
 }
 
 .lista {
   display: flex;
-  gap: var(--space-4);
+  gap: 22px;
+  height: 100%;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.lista li {
+  height: 100%;
+}
+
 .link {
-  display: block;
-  padding: var(--space-2) 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
   font-size: var(--text-small);
+  font-weight: var(--weight-medium);
   color: var(--color-muted);
   text-decoration: none;
   white-space: nowrap;
@@ -56,7 +65,7 @@
 
 .ativo {
   color: var(--color-ink);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
   border-bottom-color: var(--color-red);
 }
 
@@ -132,11 +141,13 @@
 
   .lista {
     flex-direction: column;
+    height: auto;
     gap: 0;
     padding: var(--space-2) var(--space-4) var(--space-4);
   }
 
   .link {
+    height: auto;
     padding: var(--space-3) 0;
     font-size: var(--text-body);
   }

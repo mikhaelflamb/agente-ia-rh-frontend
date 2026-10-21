@@ -17,7 +17,11 @@ export function Topbar() {
     <header className={styles.topbar}>
       <div className={styles.inner}>
         <Link to="/" className={styles.marca}>
-          <img src="/logo-flamboyant-icone.png" alt="" width={20} height={20} />
+          <img src="/logo-flamboyant-icone.png" alt="" width={20} height={20}
+            onError={(e) => {
+              e.currentTarget.hidden = true
+            }}
+           />
           <span>{topo.marca}</span>
         </Link>
 
