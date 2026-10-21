@@ -5,10 +5,11 @@ export const simulador = {
     rotulo: 'Testar como',
     ficticio: 'Dados fictícios',
     carregando: 'Carregando perfis…',
-    erro: 'Não consegui carregar os perfis. Confira se o back-end está rodando.',
+    erro: 'Não consegui carregar os perfis. Confira se o back-end está rodando; tento de novo a cada 15 segundos.',
   },
   celular: {
     exemplo: 'Exemplo. Escreva uma dúvida para testar.',
+    offline: 'A API está fora do ar. Confira se o back-end está rodando; o simulador volta sozinho quando ela responder.',
     rotuloCampo: 'Sua dúvida',
     enviar: 'Enviar',
     digitando: 'Agente digitando',

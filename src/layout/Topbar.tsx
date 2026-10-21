@@ -1,13 +1,29 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { telas } from '../routes'
 import { topo } from '../content/interface'
 import { useApiHealth } from '../hooks/useApiHealth'
 import styles from './Topbar.module.css'
 
 export function Topbar() {
-  const [aberto, setAberto] = useState(false)
-  const saude = useApiHealth()
+  const { pathname } = useLocation()
+  // Rota em que o menu do celular foi aberto: navegar para outra fecha o menu sozinho
+  const [abertoEm, setAbertoEm] = useState<string | null>(null)
+  const aberto = abertoEm === pathname
+  const botaoRef = useRef<HTMLButtonElement>(null)
+
+  // Esc fecha o menu e devolve o foco ao botão
+  useEffect(() => {
+    if (!aberto) return
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setAbertoEm(null)
+      botaoRef.current?.focus()
+    }
+    document.addEventListener('keydown', aoTeclar)
+    return () => document.removeEventListener('keydown', aoTeclar)
+  }, [aberto])
+  const saude = useApiHealth().estado
 
   const online = saude.tipo === 'ok'
   const rotuloApi =
@@ -18,7 +34,7 @@ export function Topbar() {
         : topo.api.offline
 
   return (
-    <header className={styles.topbar}>
+    <header className={styles.topbar} data-imprimir="nao">
       <div className={styles.inner}>
         <Link to="/" className={styles.marca}>
           <img
@@ -34,11 +50,12 @@ export function Topbar() {
         </Link>
 
         <button
+          ref={botaoRef}
           type="button"
           className={styles.botaoMenu}
           aria-expanded={aberto}
           aria-controls="menu-telas"
-          onClick={() => setAberto((v) => !v)}
+          onClick={() => setAbertoEm(aberto ? null : pathname)}
         >
           {topo.menu}
         </button>
@@ -54,7 +71,7 @@ export function Topbar() {
                 <NavLink
                   to={tela.path}
                   end
-                  onClick={() => setAberto(false)}
+                  onClick={() => setAbertoEm(null)}
                   className={({ isActive }) => `${styles.link} ${isActive ? styles.ativo : ''}`}
                 >
                   {tela.titulo}

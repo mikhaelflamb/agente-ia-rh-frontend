@@ -44,3 +44,45 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+/* Impressão e PDF (ex.: para o jurídico): só o conteúdo da tela, sem topo, paginação nem partes interativas.
+   Elementos interativos levam data-imprimir="nao". */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  [data-imprimir="nao"] {
+    display: none !important;
+  }
+
+  /* Cada tela começa numa página nova */
+  main {
+    break-before: page;
+    padding-top: 0 !important;
+  }
+
+  section,
+  li,
+  dl > div,
+  figure,
+  table {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

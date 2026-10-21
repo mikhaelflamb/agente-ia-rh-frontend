@@ -130,6 +130,7 @@ export function CalculadoraCustos() {
         </h2>
         <button
           type="button"
+          data-imprimir="nao"
           className={styles.voltar}
           onClick={() => setV(PADRAO)}
           disabled={ehPadrao}
@@ -139,7 +140,7 @@ export function CalculadoraCustos() {
       </div>
 
       <div className={styles.colunas}>
-        <div className={styles.controles}>
+        <div className={styles.controles} data-imprimir="nao">
           <Controle
             rotulo={t.perguntas}
             valor={v.perguntas}

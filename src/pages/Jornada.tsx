@@ -27,7 +27,7 @@ export default function Jornada() {
 
   return (
     <Section>
-      <div className={`${styles.faixa} ${resultado ? styles.faixaAtiva : ''}`}>
+      <div className={`${styles.faixa} ${resultado ? styles.faixaAtiva : ''}`} data-imprimir="nao">
         <p>
           {resultado ? c.faixa.comResultado(resultado.pergunta, resultado.perfil.nome) : c.faixa.semResultado}
           {caminho?.camadaAntes !== undefined && (

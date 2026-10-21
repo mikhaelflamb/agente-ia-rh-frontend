@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api, type Perfil } from '../api/client'
 import { simulador as textos } from '../content/simulador'
+import { useApiHealth } from '../hooks/useApiHealth'
 import {
   SimuladorContexto,
   type AutorMensagem,
@@ -33,7 +34,13 @@ export function SimuladorProvider({ children }: { children: ReactNode }) {
   // Cada troca de perfil ou reinício abre uma nova "conversa"; respostas da anterior são descartadas
   const conversa = useRef(0)
 
+  const { estado: saude, verificarAgora } = useApiHealth()
+  const apiOffline = saude.tipo === 'erro'
+
+  // Carrega os perfis quando a API responde; se ela estava fora, tenta de novo quando voltar
+  const semPerfis = perfis.length === 0
   useEffect(() => {
+    if (saude.tipo !== 'ok' || !semPerfis) return
     let ativo = true
     api
       .perfis()
@@ -42,13 +49,11 @@ export function SimuladorProvider({ children }: { children: ReactNode }) {
         setPerfis(lista)
         setPerfil((atual) => atual ?? lista[0] ?? null)
       })
-      .catch(() => {
-        if (ativo) setErro(textos.perfis.erro)
-      })
+      .catch(() => verificarAgora())
     return () => {
       ativo = false
     }
-  }, [])
+  }, [saude.tipo, semPerfis, verificarAgora])
 
   const limpar = useCallback(() => {
     conversa.current += 1
@@ -112,12 +117,14 @@ export function SimuladorProvider({ children }: { children: ReactNode }) {
           if (conversa.current !== atual) return
           setErro(textos.sistema.erroRede)
           setMensagens((m) => [...m, novaMensagem('sistema', textos.sistema.erroRede)])
+          // Confirma já se a API caiu: o topo e o aviso do celular mudam sem esperar o ciclo de 15 s
+          verificarAgora()
         })
         .finally(() => {
           if (conversa.current === atual) setCarregando(false)
         })
     },
-    [perfil, sessaoId, carregando],
+    [perfil, sessaoId, carregando, verificarAgora],
   )
 
   const valor = useMemo<Simulador>(
@@ -129,11 +136,24 @@ export function SimuladorProvider({ children }: { children: ReactNode }) {
       resultado,
       carregando,
       erro,
+      apiOffline,
       selecionarPerfil,
       enviar,
       reiniciar: limpar,
     }),
-    [perfis, perfil, sessaoId, mensagens, resultado, carregando, erro, selecionarPerfil, enviar, limpar],
+    [
+      perfis,
+      perfil,
+      sessaoId,
+      mensagens,
+      resultado,
+      carregando,
+      erro,
+      apiOffline,
+      selecionarPerfil,
+      enviar,
+      limpar,
+    ],
   )
 
   return <SimuladorContexto.Provider value={valor}>{children}</SimuladorContexto.Provider>

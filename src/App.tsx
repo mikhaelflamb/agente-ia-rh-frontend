@@ -1,22 +1,26 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './layout/AppLayout'
+import { ApiHealthProvider } from './api/ApiHealthProvider'
 import { SimuladorProvider } from './simulador/SimuladorContext'
+import NaoEncontrada from './pages/NaoEncontrada'
 import { telas } from './routes'
 
 function App() {
   return (
-    <SimuladorProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<AppLayout />}>
-            {telas.map(({ path, componente: Componente }) => (
-              <Route key={path} path={path} element={<Componente />} />
-            ))}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </SimuladorProvider>
+    <ApiHealthProvider>
+      <SimuladorProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<AppLayout />}>
+              {telas.map(({ path, componente: Componente }) => (
+                <Route key={path} path={path} element={<Componente />} />
+              ))}
+              <Route path="*" element={<NaoEncontrada />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </SimuladorProvider>
+    </ApiHealthProvider>
   )
 }
 

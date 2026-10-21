@@ -29,7 +29,7 @@ function linhaOrigem({ camada, nomeCamada, confianca, llm }: NonNullable<Mensage
 
 // Celular do WhatsApp ligado ao /api/chat pelo SimuladorContext
 export function PhoneMock({ exemplo }: Props) {
-  const { perfil, mensagens, resultado, carregando, enviar, reiniciar } = useSimulador()
+  const { perfil, mensagens, resultado, carregando, apiOffline, enviar, reiniciar } = useSimulador()
   const [texto, setTexto] = useState('')
   const conversaRef = useRef<HTMLDivElement>(null)
   const t = textos.celular
@@ -71,6 +71,10 @@ export function PhoneMock({ exemplo }: Props) {
               <p className={styles.nome}>{celular.nome}</p>
               <p className={styles.conta}>{celular.conta}</p>
             </div>
+          </div>
+
+          <div role="status">
+            {apiOffline && <p className={styles.offline}>{t.offline}</p>}
           </div>
 
           <div ref={conversaRef} className={styles.rolagem}>

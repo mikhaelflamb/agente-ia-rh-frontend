@@ -12,7 +12,7 @@ export function Pager() {
   const proxima = telas[indice + 1]
 
   return (
-    <nav className={styles.pager} aria-label={paginacao.rotuloNav}>
+    <nav className={styles.pager} aria-label={paginacao.rotuloNav} data-imprimir="nao">
       <div className={styles.lado}>
         {anterior && (
           <Link to={anterior.path} className={styles.botao}>

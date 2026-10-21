@@ -31,6 +31,8 @@ export interface Simulador {
   resultado: ResultadoSimulador | null
   carregando: boolean
   erro: string | null
+  /** /api/health falhou: o celular mostra o aviso até a API voltar */
+  apiOffline: boolean
   selecionarPerfil: (id: string) => void
   enviar: (texto: string) => void
   reiniciar: () => void

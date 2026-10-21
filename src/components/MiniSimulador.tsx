@@ -8,7 +8,8 @@ import styles from './MiniSimulador.module.css'
 
 // Campo de teste da Arquitetura: usa a mesma conversa do celular da Visão geral
 export function MiniSimulador() {
-  const { perfis, perfil, mensagens, resultado, carregando, selecionarPerfil, enviar } = useSimulador()
+  const { perfis, perfil, mensagens, resultado, carregando, apiOffline, selecionarPerfil, enviar } =
+    useSimulador()
   const [texto, setTexto] = useState('')
   const t = arquitetura.mini
 
@@ -36,6 +37,7 @@ export function MiniSimulador() {
         selecionado={perfil?.id ?? null}
         onSelecionar={selecionarPerfil}
         compacto
+        erro={apiOffline}
       />
 
       <form className={styles.form} onSubmit={aoEnviar}>

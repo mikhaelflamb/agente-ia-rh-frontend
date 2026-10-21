@@ -37,11 +37,12 @@ export default function VisaoGeral() {
             </ButtonLink>
           ))}
         </ScreenHeader>
-        <div className={styles.simulador}>
+        <div className={styles.simulador} data-imprimir="nao">
           <PerfilSelector
             perfis={sim.perfis}
             selecionado={sim.perfil?.id ?? null}
             onSelecionar={sim.selecionarPerfil}
+            erro={sim.apiOffline}
           />
           <div className={styles.colunas}>
             <PhoneMock exemplo={c.conversa} />
