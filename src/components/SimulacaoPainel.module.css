@@ -1,0 +1,223 @@
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-ink-strong);
+}
+
+/* Mini esteira: uma linha fina por camada */
+
+.esteira {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.camada {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 5px var(--space-3);
+  font-size: var(--text-small);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border-radius: 8px;
+  animation: entra 280ms ease-out both;
+  animation-delay: var(--atraso);
+}
+
+.numero {
+  width: 18px;
+  flex-shrink: 0;
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.nome {
+  flex: 1;
+  min-width: 0;
+}
+
+.estado {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.passou {
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.pulou {
+  opacity: 0.35;
+}
+
+.resolveu {
+  font-weight: var(--weight-bold);
+}
+
+.resolveu .estado {
+  color: inherit;
+  font-weight: var(--weight-semibold);
+}
+
+.llm {
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+.aprovada {
+  background: var(--color-pink);
+  color: var(--color-wine);
+}
+
+.regra {
+  background: var(--color-wine);
+  color: var(--color-paper);
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* As não alcançadas terminam em opacidade baixa, não em 1 */
+.pulou {
+  animation-name: entraApagada;
+}
+
+@keyframes entraApagada {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camada {
+    animation: none;
+  }
+}
+
+/* Detalhes */
+
+.detalhes {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.detalhes dt {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.detalhes dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-ink);
+}
+
+.muted,
+.detalhes dd.muted {
+  color: var(--color-muted);
+}
+
+.confianca {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.barra {
+  flex: 1;
+  height: 6px;
+  background: var(--color-surface);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: var(--color-wine);
+  border-radius: inherit;
+}
+
+.itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.custo {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.custo th,
+.custo td {
+  padding: 2px 0;
+  font-weight: var(--weight-regular);
+}
+
+.custo th {
+  text-align: left;
+}
+
+.custo td {
+  text-align: right;
+}
+
+.total th,
+.total td {
+  padding-top: var(--space-1);
+  font-weight: var(--weight-bold);
+  border-top: 1px solid var(--color-line);
+}
+
+.vazio {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.link {
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-red);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

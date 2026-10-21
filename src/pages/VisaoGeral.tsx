@@ -4,6 +4,9 @@ import { ScreenHeader } from '../components/ScreenHeader'
 import { Section } from '../components/Section'
 import { ButtonLink } from '../components/ButtonLink'
 import { PhoneMock } from '../components/PhoneMock'
+import { PerfilSelector } from '../components/PerfilSelector'
+import { SimulacaoPainel } from '../components/SimulacaoPainel'
+import { useSimulador } from '../simulador/contexto'
 import { Stat } from '../components/Stat'
 import { Card } from '../components/Card'
 import { visaoGeral, type IconePrincipio } from '../content/visaoGeral'
@@ -22,6 +25,7 @@ const icones: Record<IconePrincipio, ReactNode> = {
 
 export default function VisaoGeral() {
   const c = visaoGeral
+  const sim = useSimulador()
 
   return (
     <>
@@ -33,8 +37,16 @@ export default function VisaoGeral() {
             </ButtonLink>
           ))}
         </ScreenHeader>
-        <div className={styles.celular}>
-          <PhoneMock mensagens={c.conversa} />
+        <div className={styles.simulador}>
+          <PerfilSelector
+            perfis={sim.perfis}
+            selecionado={sim.perfil?.id ?? null}
+            onSelecionar={sim.selecionarPerfil}
+          />
+          <div className={styles.colunas}>
+            <PhoneMock exemplo={c.conversa} />
+            <SimulacaoPainel resultado={sim.resultado} rodada={sim.mensagens.length} />
+          </div>
         </div>
       </Section>
 

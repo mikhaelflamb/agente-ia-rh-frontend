@@ -1,0 +1,149 @@
+import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
+import { arquitetura } from '../content/arquitetura'
+import { simulador as textos } from '../content/simulador'
+import { CAMBIO_REFERENCIA, PREMISSAS } from '../lib/custos'
+import type { ResultadoSimulador } from '../simulador/contexto'
+import styles from './SimulacaoPainel.module.css'
+
+interface Props {
+  resultado: ResultadoSimulador | null
+  /** Muda a cada resposta: reinicia a animação da esteira */
+  rodada: number
+}
+
+const porcentagem = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 0 })
+// Custos por mensagem são frações de centavo: mostra até 4 casas
+const reais = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 4,
+})
+
+// Cor do destaque da camada que resolveu: 7 (LLM) vermelho, 6 (aprovadas) pink, demais vinho
+function corResolveu(camada: number) {
+  if (camada === 7) return styles.llm
+  if (camada === 6) return styles.aprovada
+  return styles.regra
+}
+
+export function SimulacaoPainel({ resultado, rodada }: Props) {
+  const t = textos.painel
+
+  return (
+    <aside className={styles.painel} aria-labelledby="painel-titulo">
+      <h2 id="painel-titulo" className={styles.titulo}>
+        {t.titulo}
+      </h2>
+
+      <ol key={rodada} className={styles.esteira} aria-label={t.rotuloEsteira}>
+        {arquitetura.camadas.map((c, i) => {
+          const passo = resultado?.trilha.find((p) => p.camada === c.numero)
+          const estado = passo?.resultado ?? 'pulou'
+          const classe =
+            estado === 'resolveu' ? `${styles.resolveu} ${corResolveu(c.numero)}` : styles[estado]
+          return (
+            <li
+              key={c.numero}
+              className={`${styles.camada} ${resultado ? classe : ''}`}
+              style={{ '--atraso': `${i * 70}ms` } as CSSProperties}
+            >
+              <span className={styles.numero}>{c.numero}</span>
+              <span className={styles.nome}>{c.titulo}</span>
+              {resultado && <span className={styles.estado}>{t.resultados[estado]}</span>}
+            </li>
+          )
+        })}
+      </ol>
+
+      {resultado ? (
+        <dl className={styles.detalhes}>
+          <div>
+            <dt>{t.confianca}</dt>
+            {resultado.confianca !== undefined ? (
+              <dd className={styles.confianca}>
+                <span className={styles.barra} aria-hidden="true">
+                  <span style={{ width: `${Math.round(resultado.confianca * 100)}%` }} />
+                </span>
+                {porcentagem.format(resultado.confianca)}
+              </dd>
+            ) : (
+              <dd className={styles.muted}>{t.semConfianca}</dd>
+            )}
+          </div>
+
+          <div>
+            <dt>{t.itens}</dt>
+            {resultado.itensUsados?.length ? (
+              <dd>
+                <ul className={styles.itens}>
+                  {resultado.itensUsados.map((item) => (
+                    <li key={item.id}>
+                      <strong>{item.tema}</strong> · {item.perguntaPrincipal}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            ) : (
+              <dd className={styles.muted}>{t.semItens}</dd>
+            )}
+          </div>
+
+          <div>
+            <dt>{t.custo}</dt>
+            <dd>
+              <Custo resultado={resultado} />
+            </dd>
+          </div>
+
+          <div>
+            <dt>{t.modo}</dt>
+            <dd>
+              {textos.modos[resultado.llm.modo]}
+              {resultado.llm.modelo && ` · ${resultado.llm.modelo}`}
+              {resultado.llm.tokensEntrada !== undefined && resultado.llm.tokensSaida !== undefined && (
+                <span className={styles.muted}>
+                  {' '}
+                  ({t.tokens(resultado.llm.tokensEntrada, resultado.llm.tokensSaida)})
+                </span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      ) : (
+        <p className={styles.vazio}>{t.vazio}</p>
+      )}
+
+      <Link to="/arquitetura" className={styles.link}>
+        {t.verEsteira} →
+      </Link>
+    </aside>
+  )
+}
+
+// WhatsApp: mensagens do bot × tarifa; LLM: custo em US$ convertido pelo câmbio de referência
+function Custo({ resultado }: { resultado: ResultadoSimulador }) {
+  const t = textos.painel
+  const whatsapp = resultado.custo.mensagensBot * PREMISSAS.precoMensagem
+  const llm = resultado.custo.llmUsd * CAMBIO_REFERENCIA
+
+  return (
+    <table className={styles.custo}>
+      <tbody>
+        <tr>
+          <th scope="row">{t.whatsapp(resultado.custo.mensagensBot)}</th>
+          <td>{reais.format(whatsapp)}</td>
+        </tr>
+        <tr>
+          <th scope="row">{t.llm}</th>
+          <td>{reais.format(llm)}</td>
+        </tr>
+        <tr className={styles.total}>
+          <th scope="row">{t.total}</th>
+          <td>{reais.format(whatsapp + llm)}</td>
+        </tr>
+      </tbody>
+    </table>
+  )
+}

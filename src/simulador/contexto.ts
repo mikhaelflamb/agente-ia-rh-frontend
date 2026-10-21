@@ -1,0 +1,41 @@
+import { createContext, useContext } from 'react'
+import type { ChatResponse, Perfil } from '../api/client'
+
+export type AutorMensagem = 'colaborador' | 'agente' | 'sistema'
+
+export interface MensagemSimulador {
+  id: number
+  autor: AutorMensagem
+  texto: string
+  /** "14:05" */
+  hora: string
+  /** Só nas respostas do agente: de onde veio a resposta */
+  origem?: Pick<ChatResponse, 'camada' | 'confianca' | 'llm'> & { nomeCamada: string }
+}
+
+/** Último resultado do /api/chat, lido pelo painel (e pela Jornada e Arquitetura na 5B) */
+export type ResultadoSimulador = Pick<
+  ChatResponse,
+  'camada' | 'trilha' | 'confianca' | 'custo' | 'llm' | 'itensUsados' | 'estadoSessao' | 'transbordo'
+>
+
+export interface Simulador {
+  perfis: Perfil[]
+  perfil: Perfil | null
+  sessaoId: string | null
+  mensagens: MensagemSimulador[]
+  resultado: ResultadoSimulador | null
+  carregando: boolean
+  erro: string | null
+  selecionarPerfil: (id: string) => void
+  enviar: (texto: string) => void
+  reiniciar: () => void
+}
+
+export const SimuladorContexto = createContext<Simulador | null>(null)
+
+export function useSimulador(): Simulador {
+  const simulador = useContext(SimuladorContexto)
+  if (!simulador) throw new Error('useSimulador precisa estar dentro de <SimuladorProvider>')
+  return simulador
+}
