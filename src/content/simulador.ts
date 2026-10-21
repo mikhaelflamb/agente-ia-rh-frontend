@@ -40,6 +40,7 @@ export const simulador = {
     titulo: 'O que aconteceu',
     vazio: 'Envie uma mensagem para ver o caminho dela pela esteira.',
     rotuloEsteira: 'Caminho da mensagem pelas 8 camadas',
+    camada: 'Camada que resolveu',
     resultados: { passou: 'passou', resolveu: 'resolveu', pulou: 'não alcançada' },
     confianca: 'Confiança',
     semConfianca: 'Não se aplica a esta camada.',

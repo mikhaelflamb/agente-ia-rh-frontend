@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { Perfil } from '../api/client'
 import { simulador } from '../content/simulador'
 import styles from './PerfilSelector.module.css'
@@ -6,18 +7,25 @@ interface Props {
   perfis: Perfil[]
   selecionado: string | null
   onSelecionar: (id: string) => void
+  /** Versão menor, sem cargo e contrato (mini simulador da Arquitetura) */
+  compacto?: boolean
 }
 
 // Rádios nativos com aparência de pílula: setas do teclado e leitor de tela funcionam sem código extra
-export function PerfilSelector({ perfis, selecionado, onSelecionar }: Props) {
+export function PerfilSelector({ perfis, selecionado, onSelecionar, compacto = false }: Props) {
   const t = simulador.perfis
+  const id = useId()
   // "Número não cadastrado" sempre por último
   const ordenados = [...perfis].sort((a, b) => Number(b.cadastrado) - Number(a.cadastrado))
 
   return (
-    <div className={styles.grupo} role="radiogroup" aria-labelledby="perfil-rotulo">
+    <div
+      className={`${styles.grupo} ${compacto ? styles.compacto : ''}`}
+      role="radiogroup"
+      aria-labelledby={`${id}-rotulo`}
+    >
       <div className={styles.topo}>
-        <span id="perfil-rotulo" className={styles.rotulo}>
+        <span id={`${id}-rotulo`} className={styles.rotulo}>
           {t.rotulo}
         </span>
         <span className={styles.selo}>{t.ficticio}</span>
@@ -36,14 +44,14 @@ export function PerfilSelector({ perfis, selecionado, onSelecionar }: Props) {
             >
               <input
                 type="radio"
-                name="perfil"
+                name={`${id}-perfil`}
                 value={p.id}
                 checked={p.id === selecionado}
                 onChange={() => onSelecionar(p.id)}
                 className={styles.radio}
               />
               <span className={styles.nome}>{p.primeiroNome ?? p.nome}</span>
-              {p.cadastrado && (
+              {p.cadastrado && !compacto && (
                 <span className={styles.detalhe}>{[p.cargo, p.contrato].filter(Boolean).join(' · ')}</span>
               )}
             </label>
