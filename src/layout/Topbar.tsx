@@ -11,17 +11,25 @@ export function Topbar() {
 
   const online = saude.tipo === 'ok'
   const rotuloApi =
-    saude.tipo === 'carregando' ? topo.api.carregando : online ? topo.api.online : topo.api.offline
+    saude.tipo === 'carregando'
+      ? topo.api.carregando
+      : online
+        ? `${topo.api.online} · ${topo.camada7(saude.dados.llm)}`
+        : topo.api.offline
 
   return (
     <header className={styles.topbar}>
       <div className={styles.inner}>
         <Link to="/" className={styles.marca}>
-          <img src="/logo-flamboyant-icone.png" alt="" width={20} height={20}
+          <img
+            src="/logo-flamboyant-icone.png"
+            alt=""
+            width={20}
+            height={20}
             onError={(e) => {
               e.currentTarget.hidden = true
             }}
-           />
+          />
           <span>{topo.marca}</span>
         </Link>
 
@@ -56,10 +64,9 @@ export function Topbar() {
           </ul>
         </nav>
 
-        <div className={styles.status} role="status" title={rotuloApi}>
+        <div className={styles.status} role="status" title={rotuloApi} aria-label={rotuloApi}>
           <span className={`${styles.ponto} ${online ? styles.pontoOk : ''}`} aria-hidden="true" />
-          <span className={styles.statusTexto}>{rotuloApi}</span>
-          {online && <span className={styles.modo}>{topo.camada7(saude.dados.llm)}</span>}
+          <span>{topo.api.sigla}</span>
         </div>
       </div>
     </header>
