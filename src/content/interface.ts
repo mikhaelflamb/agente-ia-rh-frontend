@@ -36,11 +36,14 @@ export const rodape = {
 }
 
 export const celular = {
-  rotulo: 'Exemplo de conversa no WhatsApp',
-  avatar: 'GF',
+  rotulo: 'Exemplo de conversa no celular',
   nome: 'Pessoas Flamboyant',
-  conta: 'Conta oficial',
-  campo: 'Escreva sua dúvida',
+  conta: 'toque para dados do contato',
+  digitando: 'digitando…',
+  hora: '9:41',
+  hoje: 'Hoje',
+  aviso: 'Mensagens de demonstração. Dados fictícios.',
+  campo: 'Mensagem',
   autores: { colaborador: 'Colaborador: ', agente: 'Agente: ', atendente: 'Atendente do DP: ' },
 }
 
