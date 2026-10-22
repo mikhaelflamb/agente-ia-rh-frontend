@@ -24,7 +24,7 @@
   overflow: hidden;
   background: #efeae2;
   color: #111;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", var(--font-family);
+  font-family: var(--font-family);
 }
 
 .ilha {
