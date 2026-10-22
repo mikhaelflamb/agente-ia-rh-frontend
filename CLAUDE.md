@@ -32,7 +32,7 @@ Este repositório é o **front-end React** (Vite + TypeScript + React Router). E
 - IA só na camada 7 (Claude Haiku 5.5); as outras camadas são regras e respostas aprovadas.
 - Personalização por filtro de perfil antes da IA: a IA só vê o que vale para aquele colaborador.
 - Sem banco de dados.
-- Identificação por telefone + data de nascimento + 3 primeiros dígitos do CPF.
+- Identificação por telefone + data de nascimento + 3 primeiros dígitos do CPF. Depois de 3 confirmações erradas, o back-end bloqueia o perfil (no produto, o telefone) por 30 minutos em todas as sessões; reiniciar a conversa no simulador não libera. Na demonstração, `POST /api/chat/desbloquear { perfilId }` libera; no produto, quem libera é o RH.
 - Atendente humano atende pelo próprio WhatsApp.
 - Uma única mensagem por resposta (cada balão custa no WhatsApp).
 - Custos em reais: R$ 0,035 por mensagem acima das 1.000 grátis.
