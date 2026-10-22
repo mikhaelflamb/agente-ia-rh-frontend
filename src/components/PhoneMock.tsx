@@ -4,6 +4,7 @@ import { celular } from '../content/interface'
 import { simulador as textos } from '../content/simulador'
 import { useSimulador, type MensagemSimulador } from '../simulador/contexto'
 import { confirmacoesDemo } from '../simulador/confirmacoes-demo'
+import { AtendenteDP } from './AtendenteDP'
 import styles from './PhoneMock.module.css'
 
 export interface Mensagem {
@@ -99,6 +100,11 @@ export function PhoneMock({ exemplo }: Props) {
                   </li>
                 ) : (
                   <li key={m.id} className={`${styles.item} ${styles[m.autor]}`}>
+                    {m.autor === 'atendente' && (
+                      <span className={styles.etiqueta} aria-hidden="true">
+                        {t.etiquetaAtendente}
+                      </span>
+                    )}
                     <div className={`${styles.balao} ${styles[m.autor]}`}>
                       <span className={styles.oculto}>{celular.autores[m.autor]}</span>
                       {m.texto}
@@ -139,6 +145,8 @@ export function PhoneMock({ exemplo }: Props) {
           </form>
         </div>
       </figure>
+
+      {resultado?.estadoSessao === 'com-atendente' && <AtendenteDP />}
 
       <div className={styles.sugestoes} role="group" aria-label={t.rotuloSugestoes}>
         {confirmacao && (

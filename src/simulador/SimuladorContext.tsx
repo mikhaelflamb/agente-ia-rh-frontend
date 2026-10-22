@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { api, type Perfil } from '../api/client'
+import { api, type AtendenteRequest, type Perfil } from '../api/client'
 import { simulador as textos } from '../content/simulador'
 import { useApiHealth } from '../hooks/useApiHealth'
 import {
@@ -9,6 +9,8 @@ import {
   type ResultadoSimulador,
   type Simulador,
 } from './contexto'
+
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
 
 const formatoHora = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
 
@@ -101,6 +103,7 @@ export function SimuladorProvider({ children }: { children: ReactNode }) {
             itensUsados: r.itensUsados,
             estadoSessao: r.estadoSessao,
             transbordo: r.transbordo,
+            alerta: r.alerta,
             pergunta: mensagem,
             perfil: { id: perfil.id, nome: perfil.nome, cadastrado: perfil.cadastrado },
           })
@@ -127,6 +130,47 @@ export function SimuladorProvider({ children }: { children: ReactNode }) {
     [perfil, sessaoId, carregando, verificarAgora],
   )
 
+  // O atendente fala pela mesma conversa; ao encerrar, a sessão volta ao bot e a caixa some
+  const atender = useCallback(
+    (entrada: DistributiveOmit<AtendenteRequest, 'sessaoId'>) => {
+      if (!sessaoId || carregando) return
+
+      const atual = conversa.current
+      setCarregando(true)
+      setErro(null)
+
+      api
+        .atendente({ ...entrada, sessaoId })
+        .then(({ mensagem, estadoSessao }) => {
+          if (conversa.current !== atual) return
+          setMensagens((m) => [
+            ...m,
+            novaMensagem(mensagem.autor === 'atendente' ? 'atendente' : 'agente', mensagem.texto),
+          ])
+          setResultado((r) => r && { ...r, estadoSessao })
+        })
+        .catch(() => {
+          if (conversa.current !== atual) return
+          setErro(textos.sistema.erroRede)
+          setMensagens((m) => [...m, novaMensagem('sistema', textos.sistema.erroRede)])
+          verificarAgora()
+        })
+        .finally(() => {
+          if (conversa.current === atual) setCarregando(false)
+        })
+    },
+    [sessaoId, carregando, verificarAgora],
+  )
+
+  const responderComoAtendente = useCallback(
+    (texto: string) => {
+      const mensagem = texto.trim()
+      if (mensagem) atender({ acao: 'responder', mensagem })
+    },
+    [atender],
+  )
+  const encerrarAtendimento = useCallback(() => atender({ acao: 'encerrar' }), [atender])
+
   const valor = useMemo<Simulador>(
     () => ({
       perfis,
@@ -140,6 +184,8 @@ export function SimuladorProvider({ children }: { children: ReactNode }) {
       selecionarPerfil,
       enviar,
       reiniciar: limpar,
+      responderComoAtendente,
+      encerrarAtendimento,
     }),
     [
       perfis,
@@ -153,6 +199,8 @@ export function SimuladorProvider({ children }: { children: ReactNode }) {
       selecionarPerfil,
       enviar,
       limpar,
+      responderComoAtendente,
+      encerrarAtendimento,
     ],
   )
 
