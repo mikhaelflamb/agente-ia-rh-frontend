@@ -15,7 +15,7 @@
   --color-green: #1f9d55; /* indicador de API conectada */
 
   /* Fonte */
-  --font-family: "Montserrat", system-ui, sans-serif;
+  --font-family: "Poppins", system-ui, sans-serif;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -32,9 +32,9 @@
   --text-eyebrow: 13px;
 
   /* Tracking */
-  --tracking-display: -0.035em;
-  --tracking-h2: -0.03em;
-  --tracking-eyebrow: 0.04em;
+  --tracking-display: -0.02em;
+  --tracking-h2: -0.015em;
+  --tracking-eyebrow: 0;
 
   /* Entrelinha */
   --leading-tight: 1.02;
