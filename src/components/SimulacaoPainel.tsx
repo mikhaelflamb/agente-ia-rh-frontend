@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { TriangleAlert } from 'lucide-react'
 import { arquitetura } from '../content/arquitetura'
 import { simulador as textos } from '../content/simulador'
 import { CAMBIO_REFERENCIA, PREMISSAS } from '../lib/custos'
@@ -57,6 +58,13 @@ export function SimulacaoPainel({ resultado, rodada, comEsteira = true }: Props)
         </ol>
       )}
 
+      {resultado?.alerta && (
+        <p className={styles.alerta}>
+          <TriangleAlert size={16} strokeWidth={2} aria-hidden="true" />
+          {t.alerta}
+        </p>
+      )}
+
       {resultado ? (
         <dl className={styles.detalhes}>
           <div>
@@ -110,13 +118,19 @@ export function SimulacaoPainel({ resultado, rodada, comEsteira = true }: Props)
           <div>
             <dt>{t.modo}</dt>
             <dd>
-              {textos.modos[resultado.llm.modo]}
-              {resultado.llm.modelo && ` · ${resultado.llm.modelo}`}
-              {resultado.llm.tokensEntrada !== undefined && resultado.llm.tokensSaida !== undefined && (
-                <span className={styles.muted}>
-                  {' '}
-                  ({t.tokens(resultado.llm.tokensEntrada, resultado.llm.tokensSaida)})
-                </span>
+              {resultado.camada === 7 ? (
+                <>
+                  {textos.modos[resultado.llm.modo]}
+                  {resultado.llm.modelo && ` · ${resultado.llm.modelo}`}
+                  {resultado.llm.tokensEntrada !== undefined && resultado.llm.tokensSaida !== undefined && (
+                    <span className={styles.muted}>
+                      {' '}
+                      ({t.tokens(resultado.llm.tokensEntrada, resultado.llm.tokensSaida)})
+                    </span>
+                  )}
+                </>
+              ) : (
+                t.naoUsada
               )}
             </dd>
           </div>

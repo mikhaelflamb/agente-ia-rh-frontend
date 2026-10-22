@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { ChatResponse, Perfil } from '../api/client'
 
-export type AutorMensagem = 'colaborador' | 'agente' | 'sistema'
+export type AutorMensagem = 'colaborador' | 'agente' | 'atendente' | 'sistema'
 
 export interface MensagemSimulador {
   id: number
@@ -16,7 +16,7 @@ export interface MensagemSimulador {
 /** Último resultado do /api/chat, lido pelo painel (e pela Jornada e Arquitetura na 5B) */
 export type ResultadoSimulador = Pick<
   ChatResponse,
-  'camada' | 'trilha' | 'confianca' | 'custo' | 'llm' | 'itensUsados' | 'estadoSessao' | 'transbordo'
+  'camada' | 'trilha' | 'confianca' | 'custo' | 'llm' | 'itensUsados' | 'estadoSessao' | 'transbordo' | 'alerta'
 > & {
   /** Mensagem do colaborador que gerou este resultado */
   pergunta: string
@@ -36,6 +36,9 @@ export interface Simulador {
   selecionarPerfil: (id: string) => void
   enviar: (texto: string) => void
   reiniciar: () => void
+  /** Simulação do atendente do DP: só com a sessão em 'com-atendente' */
+  responderComoAtendente: (texto: string) => void
+  encerrarAtendimento: () => void
 }
 
 export const SimuladorContexto = createContext<Simulador | null>(null)

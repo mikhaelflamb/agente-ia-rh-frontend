@@ -190,8 +190,16 @@
   gap: 2px;
 }
 
+.atendente {
+  align-self: flex-start;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-bottom-left-radius: 4px;
+}
+
 .item.colaborador,
-.item.agente {
+.item.agente,
+.item.atendente {
   background: none;
 }
 
@@ -210,6 +218,13 @@
   font-size: 10px;
   text-align: right;
   opacity: 0.75;
+}
+
+.etiqueta {
+  padding: 0 var(--space-1);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
 }
 
 .origem {

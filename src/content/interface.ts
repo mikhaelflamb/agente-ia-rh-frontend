@@ -41,7 +41,7 @@ export const celular = {
   nome: 'Pessoas Flamboyant',
   conta: 'Conta oficial',
   campo: 'Escreva sua dúvida',
-  autores: { colaborador: 'Colaborador: ', agente: 'Agente: ' },
+  autores: { colaborador: 'Colaborador: ', agente: 'Agente: ', atendente: 'Atendente do DP: ' },
 }
 
 export const comum = {

@@ -63,9 +63,23 @@ export interface ChatResponse {
   confianca?: number
   itensUsados?: { id: string; tema: string; perguntaPrincipal: string }[]
   transbordo: boolean
+  /** A mensagem gerou um alerta ao RH (conduta ou burla) */
+  alerta: boolean
   custo: { mensagensBot: number; llmUsd: number }
   /** Sempre presente: sem chamada à LLM, traz só o modo configurado */
   llm: { modo: ModoLlm; modelo?: string; tokensEntrada?: number; tokensSaida?: number }
+}
+
+/** Só para a demonstração: o atendente do DP responde ou encerra o transbordo */
+export type AtendenteRequest =
+  | { sessaoId: string; acao: 'responder'; mensagem: string }
+  | { sessaoId: string; acao: 'encerrar' }
+
+export interface AtendenteResponse {
+  sessaoId: string
+  estadoSessao: ChatResponse['estadoSessao']
+  /** Ao encerrar, o autor é o bot */
+  mensagem: { autor: 'atendente' | 'bot'; texto: string; horario: string }
 }
 
 export interface PublicoItem {
@@ -114,5 +128,6 @@ export const api = {
       perfilId ? `/api/base?perfilId=${encodeURIComponent(perfilId)}` : '/api/base',
     ),
   temas: () => request<TemaApi[]>('/api/temas'),
+  atendente: (entrada: AtendenteRequest) => post<AtendenteResponse>('/api/chat/atendente', entrada),
   reiniciar: (sessaoId: string) => post<{ apagada: boolean }>('/api/chat/reiniciar', { sessaoId }),
 }
