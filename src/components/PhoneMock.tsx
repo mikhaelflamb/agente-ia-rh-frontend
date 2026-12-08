@@ -5,6 +5,8 @@ import {
   Camera,
   CheckCheck,
   ChevronLeft,
+  Lock,
+  LockOpen,
   Mic,
   Phone,
   Plus,
@@ -14,6 +16,7 @@ import {
   Video,
   Wifi,
 } from 'lucide-react'
+import { api } from '../api/client'
 import { celular } from '../content/interface'
 import { simulador as textos } from '../content/simulador'
 import { useSimulador, type MensagemSimulador } from '../simulador/contexto'
@@ -63,6 +66,8 @@ const icone = { size: 22, strokeWidth: 1.8, 'aria-hidden': true } as const
 export function PhoneMock({ exemplo }: Props) {
   const { perfil, mensagens, resultado, carregando, apiOffline, enviar, reiniciar } = useSimulador()
   const [texto, setTexto] = useState('')
+  const [desbloqueando, setDesbloqueando] = useState(false)
+  const [erroDesbloqueio, setErroDesbloqueio] = useState(false)
   const conversaRef = useRef<HTMLDivElement>(null)
   const t = textos.celular
 
@@ -81,6 +86,21 @@ export function PhoneMock({ exemplo }: Props) {
   // O balão "digitando" conta como mais uma mensagem do agente no agrupamento
   const autores = [...mensagens.map((m) => m.autor), ...(carregando ? ['agente'] : [])]
   const autoresExemplo = exemplo.map((m) => m.de)
+
+  // Só na demonstração: faz o papel do RH liberando o número e abre uma conversa nova
+  async function desbloquear() {
+    if (!perfil) return
+    setDesbloqueando(true)
+    setErroDesbloqueio(false)
+    try {
+      await api.desbloquear(perfil.id)
+      reiniciar()
+    } catch {
+      setErroDesbloqueio(true)
+    } finally {
+      setDesbloqueando(false)
+    }
+  }
 
   function aoEnviar(e: FormEvent) {
     e.preventDefault()
@@ -219,6 +239,20 @@ export function PhoneMock({ exemplo }: Props) {
       </figure>
 
       {resultado?.estadoSessao === 'com-atendente' && <AtendenteDP />}
+
+      {resultado?.estadoSessao === 'bloqueado' && (
+        <div className={styles.bloqueio} role="status">
+          <p className={styles.bloqueioTexto}>
+            <Lock size={16} strokeWidth={2} aria-hidden="true" />
+            {t.bloqueio}
+          </p>
+          <button type="button" className={styles.desbloquear} onClick={desbloquear} disabled={desbloqueando}>
+            <LockOpen size={14} strokeWidth={2} aria-hidden="true" />
+            {t.desbloquear}
+          </button>
+          {erroDesbloqueio && <p className={styles.bloqueioErro}>{t.erroDesbloquear}</p>}
+        </div>
+      )}
 
       <div className={styles.sugestoes} role="group" aria-label={t.rotuloSugestoes}>
         {confirmacao && (

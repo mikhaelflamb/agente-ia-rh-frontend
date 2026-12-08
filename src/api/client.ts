@@ -14,6 +14,8 @@ async function request<T>(caminho: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T
 }
 
+export type TipoChamadaLlm = 'reescrita' | 'resumo' | 'resposta'
+
 export interface HealthResponse {
   status: string
   servico: string
@@ -67,7 +69,14 @@ export interface ChatResponse {
   alerta: boolean
   custo: { mensagensBot: number; llmUsd: number }
   /** Sempre presente: sem chamada à LLM, traz só o modo configurado */
-  llm: { modo: ModoLlm; modelo?: string; tokensEntrada?: number; tokensSaida?: number }
+  llm: {
+    modo: ModoLlm
+    modelo?: string
+    tokensEntrada?: number
+    tokensSaida?: number
+    /** Opcional para aceitar back-ends anteriores a esse campo */
+    chamadas?: { tipo: TipoChamadaLlm; custoUsd: number }[]
+  }
 }
 
 /** Só para a demonstração: o atendente do DP responde ou encerra o transbordo */
@@ -129,5 +138,7 @@ export const api = {
     ),
   temas: () => request<TemaApi[]>('/api/temas'),
   atendente: (entrada: AtendenteRequest) => post<AtendenteResponse>('/api/chat/atendente', entrada),
+  desbloquear: (perfilId: string) =>
+    post<{ perfilId: string; estavaBloqueado: boolean }>('/api/chat/desbloquear', { perfilId }),
   reiniciar: (sessaoId: string) => post<{ apagada: boolean }>('/api/chat/reiniciar', { sessaoId }),
 }
