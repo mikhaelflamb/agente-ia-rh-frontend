@@ -17,6 +17,9 @@ export const simulador = {
     rotuloSugestoes: 'Sugestões de perguntas',
     confirmacao: 'Enviar confirmação',
     etiquetaAtendente: 'Atendente do DP',
+    bloqueio: 'Número bloqueado por 30 minutos após 3 tentativas',
+    desbloquear: 'Desbloquear (simular RH)',
+    erroDesbloquear: 'Não foi possível desbloquear. Tente de novo.',
   },
   atendente: {
     titulo: 'Simular atendente do DP',
@@ -59,9 +62,18 @@ export const simulador = {
     custo: 'Custo desta mensagem',
     whatsapp: (n: number) => `WhatsApp · ${n} ${n === 1 ? 'mensagem' : 'mensagens'}`,
     llm: 'LLM',
+    llmTipos: {
+      resposta: 'LLM · resposta',
+      resumo: 'LLM · resumo da conversa',
+      reescrita: 'LLM · reescrita da pergunta',
+    },
     total: 'Total',
     modo: 'Modo da LLM',
     naoUsada: 'Não usada nesta mensagem',
+    usadaPara: {
+      resumo: 'Usada para resumo da conversa',
+      reescrita: 'Usada para reescrever a pergunta',
+    },
     alerta: 'Alerta enviado ao RH',
     tokens: (entrada: number, saida: number) => `${entrada} tokens de entrada, ${saida} de saída`,
     verEsteira: 'Ver a esteira completa',
