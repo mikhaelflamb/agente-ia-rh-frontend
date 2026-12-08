@@ -1,5 +1,13 @@
 # Agente de IA de Pessoas · Grupo Flamboyant (front-end)
 
+## Regras de trabalho (obrigatórias)
+- Nunca faça commit, push, deploy (Vercel ou outro) nem publique pacotes. O desenvolvedor faz isso manualmente.
+- Antes de qualquer alteração em arquivos, explique o que pretende mudar e em quais arquivos, e espere a aprovação. Não crie, edite nem apague arquivos sem aprovação.
+- Não rode comandos que alterem o projeto (instalar ou remover pacotes, apagar arquivos, git checkout, git reset, git restore) sem aprovação.
+- Pode ler arquivos e rodar comandos só de leitura e verificação (typecheck, lint, test) sem pedir.
+- Não suba servidor na porta 3333; o desenvolvedor mantém o npm run dev rodando.
+- Ao terminar, liste os arquivos alterados e não faça commit.
+
 ## O projeto
 
 Demonstração local de um chatbot de RH para WhatsApp, para os colaboradores internos do Grupo Flamboyant (cerca de 510). Todos os dados são fictícios.

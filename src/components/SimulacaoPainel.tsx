@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { TriangleAlert } from 'lucide-react'
+import type { TipoChamadaLlm } from '../api/client'
 import { arquitetura } from '../content/arquitetura'
 import { simulador as textos } from '../content/simulador'
 import { CAMBIO_REFERENCIA, PREMISSAS } from '../lib/custos'
@@ -118,7 +119,7 @@ export function SimulacaoPainel({ resultado, rodada, comEsteira = true }: Props)
           <div>
             <dt>{t.modo}</dt>
             <dd>
-              {resultado.camada === 7 ? (
+              {usouResposta(resultado) ? (
                 <>
                   {textos.modos[resultado.llm.modo]}
                   {resultado.llm.modelo && ` · ${resultado.llm.modelo}`}
@@ -130,7 +131,7 @@ export function SimulacaoPainel({ resultado, rodada, comEsteira = true }: Props)
                   )}
                 </>
               ) : (
-                t.naoUsada
+                usosAuxiliares(resultado) || t.naoUsada
               )}
             </dd>
           </div>
@@ -148,11 +149,37 @@ export function SimulacaoPainel({ resultado, rodada, comEsteira = true }: Props)
   )
 }
 
-// WhatsApp: mensagens do bot × tarifa; LLM: custo em US$ convertido pelo câmbio de referência
+const ordemTipos: TipoChamadaLlm[] = ['resposta', 'resumo', 'reescrita']
+
+// Sem `chamadas` (back-end antigo), vale a regra anterior: LLM só na camada 7
+function usouResposta(resultado: ResultadoSimulador) {
+  const { chamadas } = resultado.llm
+  return chamadas ? chamadas.some((c) => c.tipo === 'resposta') : resultado.camada === 7
+}
+
+function usosAuxiliares(resultado: ResultadoSimulador) {
+  const chamadas = resultado.llm.chamadas ?? []
+  return (['resumo', 'reescrita'] as const)
+    .filter((tipo) => chamadas.some((c) => c.tipo === tipo))
+    .map((tipo) => textos.painel.usadaPara[tipo])
+    .join(' · ')
+}
+
+// WhatsApp: mensagens do bot × tarifa; LLM: custo em US$ por tipo de chamada, convertido pelo câmbio de referência
 function Custo({ resultado }: { resultado: ResultadoSimulador }) {
   const t = textos.painel
   const whatsapp = resultado.custo.mensagensBot * PREMISSAS.precoMensagem
-  const llm = resultado.custo.llmUsd * CAMBIO_REFERENCIA
+  const chamadas = resultado.llm.chamadas ?? []
+  const linhasLlm =
+    chamadas.length > 0
+      ? ordemTipos
+          .map((tipo) => ({
+            rotulo: t.llmTipos[tipo],
+            valor: chamadas.filter((c) => c.tipo === tipo).reduce((s, c) => s + c.custoUsd, 0) * CAMBIO_REFERENCIA,
+          }))
+          .filter((l) => l.valor > 0)
+      : [{ rotulo: t.llm, valor: resultado.custo.llmUsd * CAMBIO_REFERENCIA }]
+  const llm = linhasLlm.reduce((s, l) => s + l.valor, 0)
 
   return (
     <table className={styles.custo}>
@@ -161,10 +188,12 @@ function Custo({ resultado }: { resultado: ResultadoSimulador }) {
           <th scope="row">{t.whatsapp(resultado.custo.mensagensBot)}</th>
           <td>{reais.format(whatsapp)}</td>
         </tr>
-        <tr>
-          <th scope="row">{t.llm}</th>
-          <td>{reais.format(llm)}</td>
-        </tr>
+        {linhasLlm.map((l) => (
+          <tr key={l.rotulo}>
+            <th scope="row">{l.rotulo}</th>
+            <td>{reais.format(l.valor)}</td>
+          </tr>
+        ))}
         <tr className={styles.total}>
           <th scope="row">{t.total}</th>
           <td>{reais.format(whatsapp + llm)}</td>
